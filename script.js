@@ -123,73 +123,109 @@ $(document).ready(function () {
     var api = "https://www.themealdb.com/api/json/v1/1/";
 
 
-/* ============ INGREDIENTES DE INICIO ============ */
+    /* ============ INGREDIENTES DE INICIO ============ */
 
-var traducciones = {
-    "Tomatoes": "Tomate",
-    "Avocado": "Aguacate",
-    "Lemon": "Limón",
-    "Carrots": "Zanahoria",
-    "Broccoli": "Brócoli",
-    "Aubergine": "Berenjena",
-    "Garlic": "Ajo"
-};
+    var traducciones = {
+        "Tomatoes": "Tomate",
+        "Avocado": "Aguacate",
+        "Lemon": "Limón",
+        "Carrots": "Zanahoria",
+        "Broccoli": "Brócoli",
+        "Aubergine": "Berenjena",
+        "Garlic": "Ajo"
+    };
 
-if ($("#ingredientes-populares").length > 0) {
+    if ($("#ingredientes-populares").length > 0) {
 
-    fetch(api + "list.php?i=list")
+        fetch(api + "list.php?i=list")
 
-        .then(function (respuesta) {
-            return respuesta.json();
-        })
+            .then(function (respuesta) {
+                return respuesta.json();
+            })
 
-        .then(function (datos) {
+            .then(function (datos) {
 
-            var ingredientes = datos.meals;
-            var tarjetas = "";
+                var ingredientes = datos.meals;
+                var tarjetas = "";
 
-            for (var i = 0; i < ingredientes.length; i++) {
+                for (var i = 0; i < ingredientes.length; i++) {
 
-                var nombre = ingredientes[i].strIngredient;
+                    var nombre = ingredientes[i].strIngredient;
 
-                if (nombre === "Tomatoes" ||
-                    nombre === "Avocado" ||
-                    nombre === "Lemon" ||
-                    nombre === "Carrots" ||
-                    nombre === "Broccoli" ||
-                    nombre === "Aubergine") {
+                    if (nombre === "Tomatoes" ||
+                        nombre === "Avocado" ||
+                        nombre === "Lemon" ||
+                        nombre === "Carrots" ||
+                        nombre === "Broccoli" ||
+                        nombre === "Aubergine") {
 
-                    var imagen = "https://www.themealdb.com/images/ingredients/" + nombre + ".png";
+                        var imagen = "https://www.themealdb.com/images/ingredients/" + nombre + ".png";
 
-                    tarjetas +=
-                        '<a class="tarjeta-ingrediente" href="listado.html?ingrediente=' + nombre + '">' +
-                            '<div class="tarjeta-ingrediente__imagen">' +
-                                '<img src="' + imagen + '" alt="' + traducciones[nombre] + '">' +
-                            '</div>' +
-                            '<p class="tarjeta-ingrediente__nombre">' + traducciones[nombre] + '</p>' +
-                        '</a>';
+                        tarjetas +=
+                            '<a class="tarjeta-ingrediente" href="listado.html?ingrediente=' + nombre + '">' +
+                                '<div class="tarjeta-ingrediente__imagen">' +
+                                    '<img src="' + imagen + '" alt="' + traducciones[nombre] + '">' +
+                                '</div>' +
+                                '<p class="tarjeta-ingrediente__nombre">' + traducciones[nombre] + '</p>' +
+                            '</a>';
+                    }
 
                 }
 
-            }
+                $("#ingredientes-populares").html(tarjetas);
+                $("#cargando-ingredientes").hide();
 
-            $("#ingredientes-populares").html(tarjetas);
-            $("#cargando-ingredientes").hide();
+                if (tarjetas === "") {
+                    $("#estado-ingredientes").text("No se han encontrado ingredientes.");
+                }
+            })
 
-            if (tarjetas === "") {
-                $("#estado-ingredientes").text("No se han encontrado ingredientes.");
-            }
+            .catch(function () {
+                $("#cargando-ingredientes").hide();
+                $("#estado-ingredientes").text("No se han podido cargar los ingredientes.");
+            });
 
-        })
+    }
 
-        .catch(function () {
+    /* ============ FOTOS DE INICIO ============ */
 
-            $("#cargando-ingredientes").hide();
-            $("#estado-ingredientes").text("No se han podido cargar los ingredientes.");
+    function cargarImagen(contenedor) {
 
-        });
+        fetch(api + "random.php")
 
-}
+            .then(function (respuesta) {
+                return respuesta.json();
+            })
+
+            .then(function (datos) {
+
+                var receta = datos.meals[0];
+
+                var imagen = $("<img>");
+
+                imagen.attr("src", receta.strMealThumb);
+                imagen.attr("alt", receta.strMeal);
+
+                $(contenedor).html(imagen);
+
+            })
+
+            .catch(function () {
+
+                console.log("No se ha podido cargar la imagen.");
+
+            });
+
+    }
+
+    if ($("#imagen-hero").length > 0) {
+
+        cargarImagen("#imagen-hero");
+        cargarImagen("#imagen-explorar");
+        cargarImagen("#imagen-aleatoria");
+
+    }
+
 
 
 
