@@ -97,23 +97,33 @@
                 <!-- Buscador de ingredientes -->
 
                 <form class="buscador" id="form-buscar"
-                      action="ingredientes.html" method="get" role="search">
+                    action="ingredientes.html" method="get" role="search">
 
-                    <span class="material-symbols-rounded" aria-hidden="true">search</span>
+                    <span class="material-symbols-rounded"
+                        aria-hidden="true">search</span>
 
-                        <input type="search"
-                            id="buscar-ingrediente"
-                            name="q"
-                            placeholder="¿Qué tienes en casa?"
-                            aria-label="Buscar ingrediente">
+                    <input type="search"
+                        id="buscar-ingrediente"
+                        name="busqueda"
+                        placeholder="¿Qué tienes en casa?"
+                        aria-label="Buscar ingrediente"
+                        aria-describedby="aviso-buscador">
 
-                    <button type="submit" class="buscador__boton" aria-label="Buscar">
+                    <button type="submit"
+                            class="buscador__boton"
+                            aria-label="Buscar">
 
-                        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                        <span class="material-symbols-rounded"
+                            aria-hidden="true">arrow_forward</span>
 
                     </button>
 
                 </form>
+
+                <p class="aviso-buscador"
+                id="aviso-buscador"
+                role="status"></p>
+
 
             </div>
 

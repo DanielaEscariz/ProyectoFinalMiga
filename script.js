@@ -77,4 +77,64 @@ $(document).ready(function () {
 
     });
 
+
+
+
+
+    /* ============ BUSCADOR DE INICIO ============ */
+
+    var formulario = $("#form-buscar");
+    var campoIngrediente = $("#buscar-ingrediente");
+    var avisoBuscador = $("#aviso-buscador");
+
+
+    /* Validar el formulario */
+    formulario.on("submit", function (evento) {
+        var ingrediente = campoIngrediente.val().trim();
+
+        if (ingrediente === "") {
+            evento.preventDefault();
+            avisoBuscador.text("Escribe un ingrediente para empezar.");
+
+            campoIngrediente.attr("aria-invalid", "true");
+
+            campoIngrediente.focus();
+
+        } else {
+            avisoBuscador.text("");
+
+            campoIngrediente.removeAttr("aria-invalid");
+            campoIngrediente.val(ingrediente);
+        }
+
+    });
+
+    campoIngrediente.on("input", function () {
+        avisoBuscador.text("");
+
+        campoIngrediente.removeAttr("aria-invalid");
+
+    });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 });
