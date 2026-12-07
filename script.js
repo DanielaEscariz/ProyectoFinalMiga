@@ -119,6 +119,79 @@ $(document).ready(function () {
 
 
 
+    /* ============ API THEMEALDB ============ */
+    var api = "https://www.themealdb.com/api/json/v1/1/";
+
+
+/* ============ INGREDIENTES DE INICIO ============ */
+
+var traducciones = {
+    "Tomatoes": "Tomate",
+    "Avocado": "Aguacate",
+    "Lemon": "Limón",
+    "Carrots": "Zanahoria",
+    "Broccoli": "Brócoli",
+    "Aubergine": "Berenjena",
+    "Garlic": "Ajo"
+};
+
+if ($("#ingredientes-populares").length > 0) {
+
+    fetch(api + "list.php?i=list")
+
+        .then(function (respuesta) {
+            return respuesta.json();
+        })
+
+        .then(function (datos) {
+
+            var ingredientes = datos.meals;
+            var tarjetas = "";
+
+            for (var i = 0; i < ingredientes.length; i++) {
+
+                var nombre = ingredientes[i].strIngredient;
+
+                if (nombre === "Tomatoes" ||
+                    nombre === "Avocado" ||
+                    nombre === "Lemon" ||
+                    nombre === "Carrots" ||
+                    nombre === "Broccoli" ||
+                    nombre === "Aubergine") {
+
+                    var imagen = "https://www.themealdb.com/images/ingredients/" + nombre + ".png";
+
+                    tarjetas +=
+                        '<a class="tarjeta-ingrediente" href="listado.html?ingrediente=' + nombre + '">' +
+                            '<div class="tarjeta-ingrediente__imagen">' +
+                                '<img src="' + imagen + '" alt="' + traducciones[nombre] + '">' +
+                            '</div>' +
+                            '<p class="tarjeta-ingrediente__nombre">' + traducciones[nombre] + '</p>' +
+                        '</a>';
+
+                }
+
+            }
+
+            $("#ingredientes-populares").html(tarjetas);
+            $("#cargando-ingredientes").hide();
+
+            if (tarjetas === "") {
+                $("#estado-ingredientes").text("No se han encontrado ingredientes.");
+            }
+
+        })
+
+        .catch(function () {
+
+            $("#cargando-ingredientes").hide();
+            $("#estado-ingredientes").text("No se han podido cargar los ingredientes.");
+
+        });
+
+}
+
+
 
 
 

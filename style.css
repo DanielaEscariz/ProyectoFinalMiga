@@ -324,10 +324,10 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            max-width: 1440px;
+            width: 100%;
             min-height: 88px;
             margin: 0 auto;
-            padding: 16px var(--margen-pagina);
+            padding: 16px max(var(--margen-pagina), calc((100% - 1280px) / 2));
             background-color: var(--color-blanco);
             position: sticky;
             top: 0;
