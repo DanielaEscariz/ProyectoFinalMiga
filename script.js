@@ -174,6 +174,7 @@ $(document).ready(function () {
 
                 $("#ingredientes-populares").html(tarjetas);
                 $("#cargando-ingredientes").hide();
+         
 
                 if (tarjetas === "") {
                     $("#estado-ingredientes").text("No se han encontrado ingredientes.");
@@ -225,6 +226,32 @@ $(document).ready(function () {
         cargarImagen("#imagen-aleatoria");
 
     }
+
+
+/* ============ ANIMACIONES AOS ============ */
+
+AOS.init({
+    duration: 600,
+    offset: 50,
+    once: true
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
