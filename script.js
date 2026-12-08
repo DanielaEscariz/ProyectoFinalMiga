@@ -386,6 +386,43 @@ fetch(url)
             '<img src="' + receta.strMealThumb + '" alt="' + receta.strMeal + '">'
         );
 
+        // Mostrar los ingredientes y sus cantidades
+
+        var ingredientes = "";
+
+        for (var i = 1; i <= 20; i++) {
+
+            var ingrediente = receta["strIngredient" + i];
+
+            var cantidad = receta["strMeasure" + i];
+
+            if (ingrediente && ingrediente.trim() !== "") {
+
+                ingredientes +=
+                    '<li>' +
+                        '<label class="ingrediente-receta">' +
+                            '<input type="checkbox">' +
+                            '<span class="ingrediente-receta__nombre">' +
+                                ingrediente +
+                            '</span>' +
+                            '<span class="ingrediente-receta__cantidad">' +
+                                (cantidad || "") +
+                            '</span>' +
+                        '</label>' +
+                    '</li>';
+
+            }
+
+        }
+
+        $("#lista-ingredientes").html(ingredientes);
+        
+        $(".ingrediente-receta input").on("change", function () {
+
+            $(this).parent().toggleClass("marcado");
+
+        });
+
         $("#cargando-detalle").hide();
 
         $("#contenido-detalle").removeAttr("hidden");

@@ -929,6 +929,46 @@
         gap: 8px;
     }
 
+    /* Checklist de ingredientes */
+
+    .ingrediente-receta {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-height: 48px;
+        padding: 12px 16px;
+        border-radius: var(--radio-s);
+        background-color: var(--color-fondo);
+        cursor: pointer;
+    }
+
+    .ingrediente-receta input {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        accent-color: var(--color-principal);
+        cursor: pointer;
+    }
+
+    .ingrediente-receta__nombre {
+        flex: 1;
+        font-weight: 500;
+    }
+
+    .ingrediente-receta__cantidad {
+        font-size: 14px;
+        color: var(--color-secundario);
+        text-align: right;
+    }
+
+    .ingrediente-receta.marcado {
+        background-color: var(--color-ingredientes);
+    }
+
+    .ingrediente-receta.marcado .ingrediente-receta__nombre {
+        text-decoration: line-through;
+    }
+
 
     /* Preparación */
 
