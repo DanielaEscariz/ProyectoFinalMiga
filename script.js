@@ -343,6 +343,134 @@ AOS.init({
 
 
 
+/* ============ DETALLE DE RECETA: DANI ============ */
+
+if ($("#detalle").length > 0) {
+
+    var parametros = new URLSearchParams(window.location.search);
+    var id = parametros.get("id");
+    var aleatorio = parametros.get("aleatorio");
+
+
+var url;
+
+if (aleatorio === "true") {
+
+    url = api + "random.php";
+
+    $('.menu__enlace[href="detalle.html?aleatorio=true"]')
+        .addClass("activo")
+        .attr("aria-current", "page");
+
+} else {
+
+    url = api + "lookup.php?i=" + encodeURIComponent(id);
+
+}
+
+// Obtener los datos de la receta
+
+fetch(url)
+
+    .then(function (respuesta) {
+
+        return respuesta.json();
+
+    })
+
+    .then(function (datos) {
+        if (!datos.meals || datos.meals.length === 0) {
+
+            $("#cargando-detalle").hide();
+
+            $("#error-detalle").removeAttr("hidden");
+
+            return;
+
+        }
+
+    var receta = datos.meals[0];
+
+        $("#nombre-receta").text(receta.strMeal);
+        $("#categoria-receta").text(receta.strCategory + " · " + receta.strArea);
+
+
+        $("#imagen-receta").html(
+            '<img src="' + receta.strMealThumb + '" alt="' + receta.strMeal + '">'
+        );
+
+        // Mostrar los ingredientes y sus cantidades
+
+        var ingredientes = "";
+
+        for (var i = 1; i <= 20; i++) {
+
+            var ingrediente = receta["strIngredient" + i];
+
+            var cantidad = receta["strMeasure" + i];
+
+            if (ingrediente && ingrediente.trim() !== "") {
+
+                ingredientes +=
+                    '<li>' +
+                        '<label class="ingrediente-receta">' +
+                            '<input type="checkbox">' +
+                            '<span class="ingrediente-receta__nombre">' +
+                                ingrediente +
+                            '</span>' +
+                            '<span class="ingrediente-receta__cantidad">' +
+                                (cantidad || "") +
+                            '</span>' +
+                        '</label>' +
+                    '</li>';
+            }
+
+        }
+
+
+        $("#lista-ingredientes").html(ingredientes);
+        
+        $(".ingrediente-receta input").on("change", function () {
+
+            $(this).parent().toggleClass("marcado");
+
+        });
+
+
+        // Mostrar las instrucciones de preparación
+
+        $("#instrucciones-receta").text(receta.strInstructions);
+    
+
+        var video = receta.strYoutube;
+
+        if (video && video.indexOf("https://www.youtube.com/watch?v=") === 0) {
+
+            $("#enlace-video").attr("href", video);
+            $("#video-receta").removeAttr("hidden");
+
+        }
+
+
+
+        $("#cargando-detalle").hide();
+        $("#contenido-detalle").removeAttr("hidden");
+
+        AOS.refreshHard();
+
+    })
+
+    .catch(function () {
+
+        $("#cargando-detalle").hide();
+
+        $("#error-detalle").removeAttr("hidden");
+
+        console.log("No se ha podido cargar la receta.");
+
+    });
+
+} 
 
 
 
@@ -350,27 +478,4 @@ AOS.init({
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-});
+}); 
