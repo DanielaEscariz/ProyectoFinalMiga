@@ -81,38 +81,41 @@ $(document).ready(function () {
 
 
 
+
     /* ============ BUSCADOR DE INICIO ============ */
+    // Lo he modificado porque antes nos llevaba al listado de ingredientes únicamente, así que ahora mediante esta búsqueda pintaremos resultados varios en un listado
 
     var formulario = $("#form-buscar");
-    var campoIngrediente = $("#buscar-ingrediente");
+    var campoBusqueda = $("#buscar-receta");
     var avisoBuscador = $("#aviso-buscador");
 
-
-    /* Validar el formulario */
     formulario.on("submit", function (evento) {
-        var ingrediente = campoIngrediente.val().trim();
 
-        if (ingrediente === "") {
+        var busqueda = campoBusqueda.val().trim();
+
+        if (busqueda === "") {
+
             evento.preventDefault();
-            avisoBuscador.text("Escribe un ingrediente para empezar.");
 
-            campoIngrediente.attr("aria-invalid", "true");
+            avisoBuscador.text("Escribe algo para empezar.");
 
-            campoIngrediente.focus();
+            campoBusqueda.attr("aria-invalid", "true");
+            campoBusqueda.focus();
 
         } else {
-            avisoBuscador.text("");
 
-            campoIngrediente.removeAttr("aria-invalid");
-            campoIngrediente.val(ingrediente);
+            avisoBuscador.text("");
+            campoBusqueda.removeAttr("aria-invalid");
+            campoBusqueda.val(busqueda);
+
         }
 
     });
 
-    campoIngrediente.on("input", function () {
-        avisoBuscador.text("");
+    campoBusqueda.on("input", function () {
 
-        campoIngrediente.removeAttr("aria-invalid");
+        avisoBuscador.text("");
+        campoBusqueda.removeAttr("aria-invalid");
 
     });
 
@@ -209,7 +212,7 @@ $(document).ready(function () {
 
                 $(contenedor).html(imagen);
                 // El SimpleParallax lo meto aquí porque en el html no está la imagen como tal (después de solicitar la imagen a la Api, meto el efecto)
-                
+
                     if (contenedor === "#imagen-hero") {
 
                         var imagenes = document.querySelectorAll("#imagen-hero img");
