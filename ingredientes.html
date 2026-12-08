@@ -103,6 +103,51 @@
      </form>
     </section>
 
+    <!-- TODOS LOS INGREDIENTES -->
+
+<section class="seccion">
+
+    <div class="seccion__cabecera" data-aos="fade-up">
+
+        <div class="seccion__texto">
+
+            <h2>Todos los ingredientes</h2>
+
+            <p id="contador-ingredientes" role="status"></p>
+
+        </div>
+
+    </div>
+
+    <div class="cargando" id="cargando-despensa" role="status">
+
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Abriendo la despensa...</p>
+
+    </div>
+
+    <!-- Mensajes de error o sin resultados -->
+
+    <p class="estado" id="estado-despensa" role="status"></p>
+
+    <!-- Ingredientes de la API con JavaScript -->
+
+    <div class="grid-ingredientes" id="lista-ingredientes"></div>
+
+    <div class="cargar-mas">
+
+        <button type="button" class="boton boton--ingredientes" id="cargar-mas">
+
+            Cargar más ingredientes
+
+            <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+
+        </button>
+
+    </div>
+
+</section>
+
     </main>
 
 

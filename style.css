@@ -572,6 +572,12 @@
         .despensa .buscador {
             max-width: 540px;
         }
+         
+        .cargar-mas {
+            display: flex;
+            justify-content: center;
+            margin-top: var(--espacio-xl);
+        }
 
     /* ============ FOOTER ============ */
         .footer {
