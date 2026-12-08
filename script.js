@@ -190,7 +190,7 @@ $(document).ready(function () {
 
     /* ============ FOTOS DE INICIO ============ */
 
-    function cargarImagen(contenedor) {
+    function cargarImagen(contenedor) {     
 
         fetch(api + "random.php")
 
@@ -208,6 +208,20 @@ $(document).ready(function () {
                 imagen.attr("alt", receta.strMeal);
 
                 $(contenedor).html(imagen);
+                // El SimpleParallax lo meto aquí porque en el html no está la imagen como tal (después de solicitar la imagen a la Api, meto el efecto)
+                
+                    if (contenedor === "#imagen-hero") {
+
+                        var imagenes = document.querySelectorAll("#imagen-hero img");
+
+                        new SimpleParallax(imagenes, {
+                            scale: 1.2,
+                            orientation: "up",
+                            delay: 0.4,
+                            overflow: false
+                        });
+
+                    }                   
 
             })
 
