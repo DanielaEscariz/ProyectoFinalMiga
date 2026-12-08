@@ -265,8 +265,12 @@ AOS.init({
 /* ============ LISTADO DE RECETAS: DANI ============ */
     if ($("#listado").length > 0) {
 
+    var parametros = new URLSearchParams(window.location.search);
+    var busqueda = parametros.get("busqueda");
+    console.log(busqueda);
+
 // Prueba con pollo: luego lo cambio para hacer búsquedas de verdad. 
-        fetch(api + "search.php?s=Chicken")
+        fetch(api + "search.php?s=" + encodeURIComponent(busqueda))
 
             .then(function (respuesta) {
 
