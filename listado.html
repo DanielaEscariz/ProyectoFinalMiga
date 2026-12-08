@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>miga. | Listado de recetas</title>
+
+    <meta name="description"
+        content="Descubre recetas y encuentra nuevas ideas para cocinar.">
+
+    <!-- Tipografía Manrope -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+
+    <!-- Iconos Material Symbols -->
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- Librería AOS -->
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+    <!-- CSS propio -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body id="listado">
+
+    <!-- ============ CABECERA ============ -->
+
+    <header class="cabecera">
+
+        <div class="cabecera__barra">
+
+            <a href="index.html" class="logo">miga.</a>
+
+            <button type="button"
+                class="menu-btn"
+                aria-label="Abrir menú"
+                aria-controls="menu"
+                aria-expanded="false">
+
+                <span class="material-symbols-rounded"
+                    aria-hidden="true">menu</span>
+
+            </button>
+
+        </div>
+
+        <nav class="menu" id="menu"
+            aria-label="Navegación principal">
+
+            <a href="index.html" class="menu__enlace">
+
+                <span class="material-symbols-rounded"
+                    aria-hidden="true">home</span>
+
+                Inicio
+
+            </a>
+
+            <a href="ingredientes.html" class="menu__enlace">
+
+                <span class="material-symbols-rounded"
+                    aria-hidden="true">nutrition</span>
+
+                Ingredientes
+
+            </a>
+
+            <a href="explorar.html" class="menu__enlace">
+
+                <span class="material-symbols-rounded"
+                    aria-hidden="true">explore</span>
+
+                Explorar
+
+            </a>
+
+            <a href="detalle.html?aleatorio=true"
+                class="menu__enlace">
+
+                <span class="material-symbols-rounded"
+                    aria-hidden="true">shuffle</span>
+
+                Sorpréndeme
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ============ CONTENIDO PRINCIPAL ============ -->
+
+    <main class="contenedor">
+
+        <!-- Cabecera del listado -->
+
+        <section class="listado__cabecera">
+
+            <a href="index.html"
+                class="enlace-volver"
+                id="volver">
+
+                <span class="material-symbols-rounded"
+                    aria-hidden="true">arrow_back</span>
+
+                Volver
+
+            </a>
+
+            <p class="etiqueta" id="etiqueta-listado">
+
+                RESULTADOS DE BÚSQUEDA
+
+            </p>
+
+            <h1>Ideas para cocinar.</h1>
+
+            <p class="listado__descripcion"
+                id="descripcion-listado">
+
+                Descubre nuevas recetas y encuentra
+                inspiración para cocinar.
+
+            </p>
+
+        </section>
+
+
+        <!-- ============ RESULTADOS ============ -->
+
+        <section class="seccion resultados"
+            aria-label="Resultados de búsqueda">
+
+
+            <!-- Contador de recetas -->
+
+            <p class="contador-recetas"
+                id="contador-recetas"
+                role="status"></p>
+
+
+            <!-- Estado de carga -->
+
+            <div class="cargando"
+                id="cargando-recetas"
+                role="status">
+
+                <span class="spinner"
+                    aria-hidden="true"></span>
+
+                <p>Buscando recetas...</p>
+
+            </div>
+
+
+            <!-- Estado sin resultados -->
+
+            <div class="estado-listado"
+                id="sin-resultados"
+                hidden>
+
+                <span class="material-symbols-rounded estado-listado__icono"
+                    aria-hidden="true">search_off</span>
+
+                <h2>No hemos encontrado recetas.</h2>
+
+                <p role="status">
+                    Prueba con otra búsqueda y descubre
+                    nuevas ideas.
+                </p>
+
+                <a href="index.html"
+                    class="boton boton--ingredientes"
+                    id="volver-sin-resultados">
+
+                    Volver
+
+                    <span class="material-symbols-rounded"
+                        aria-hidden="true">arrow_back</span>
+
+                </a>
+
+            </div>
+
+
+            <!-- Estado de error -->
+
+            <div class="estado-listado"
+                id="error-recetas"
+                hidden>
+
+                <span class="material-symbols-rounded estado-listado__icono"
+                    aria-hidden="true">wifi_off</span>
+
+                <h2>Algo no ha ido bien.</h2>
+
+                <p role="alert">
+                    No hemos podido cargar las recetas.
+                    Inténtalo de nuevo.
+                </p>
+
+                <button type="button"
+                    class="boton boton--explorar"
+                    id="reintentar-recetas">
+
+                    Volver a intentar
+
+                    <span class="material-symbols-rounded"
+                        aria-hidden="true">refresh</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- Grid dinámico de recetas -->
+
+            <div class="grid-recetas"
+                id="listado-recetas"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ============ FOOTER ============ -->
+
+    <footer class="footer">
+
+        <div class="footer__contenido">
+
+            <div class="footer__marca">
+
+                <a href="index.html" class="logo">miga.</a>
+
+                <p>Todo empieza con un ingrediente.</p>
+
+            </div>
+
+            <nav class="footer__menu"
+                aria-label="Navegación del pie de página">
+
+                <a href="index.html">Inicio</a>
+
+                <a href="ingredientes.html">Ingredientes</a>
+
+                <a href="explorar.html">Explorar</a>
+
+            </nav>
+
+        </div>
+
+        <div class="footer__creditos">
+
+            <p>
+                Proyecto Final UDIT 2026 · APi
+                <a href="https://www.themealdb.com/"
+                    target="_blank"
+                    rel="noopener">TheMealDB</a>
+            </p>
+
+            <p>Victoria Eng · Daniela Escariz</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ============ JAVASCRIPT ============ -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/simple-parallax-js@7.0.0/dist/vanilla/simpleParallaxVanilla.umd.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
