@@ -992,7 +992,18 @@
         color: #A65349;
     }
 
+    /* Vídeo de la receta */
+        .video-receta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 16px;
+        }
 
+        .video-receta[hidden] {
+            display: none;
+        }
 
 
 

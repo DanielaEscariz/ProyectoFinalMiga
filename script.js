@@ -424,10 +424,20 @@ fetch(url)
         });
 
 
-// Mostrar las instrucciones de preparación
+        // Mostrar las instrucciones de preparación
 
-$("#instrucciones-receta").text(receta.strInstructions);
+        $("#instrucciones-receta").text(receta.strInstructions);
         
+
+
+        var video = receta.strYoutube;
+        if (video && video.indexOf("https://www.youtube.com/watch?v=") === 0) {
+
+            $("#enlace-video").attr("href", video);
+            $("#video-receta").removeAttr("hidden");
+
+        }
+
 
         $("#cargando-detalle").hide();
 
