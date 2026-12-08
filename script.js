@@ -126,6 +126,9 @@ $(document).ready(function () {
     var api = "https://www.themealdb.com/api/json/v1/1/";
 
 
+
+
+
     /* ============ INGREDIENTES DE INICIO ============ */
 
     var traducciones = {
@@ -190,6 +193,8 @@ $(document).ready(function () {
             });
 
     }
+
+
 
     /* ============ FOTOS DE INICIO ============ */
 
@@ -257,6 +262,55 @@ AOS.init({
 
 
 
+/* ============ LISTADO DE RECETAS: DANI ============ */
+    if ($("#listado").length > 0) {
+
+// Prueba con pollo: luego lo cambio para hacer búsquedas de verdad. 
+        fetch(api + "search.php?s=Chicken")
+
+            .then(function (respuesta) {
+
+                return respuesta.json();
+
+            })
+
+            .then(function (datos) {
+
+                var recetas = datos.meals;
+                var tarjetas = "";
+
+                for (var i = 0; i < recetas.length; i++) {
+
+                    tarjetas +=
+                        '<a class="tarjeta-receta" href="detalle.html?id=' + recetas[i].idMeal + '">' +
+
+                            '<div class="tarjeta-receta__imagen">' +
+                                '<img src="' + recetas[i].strMealThumb + '" alt="' + recetas[i].strMeal + '">' +
+                            '</div>' +
+
+                            '<h3 class="tarjeta-receta__nombre">' +
+                                recetas[i].strMeal +
+                            '</h3>' +
+
+                            '<span class="tarjeta-receta__enlace">Ver receta</span>' +
+
+                        '</a>';
+
+                }
+
+                $("#listado-recetas").html(tarjetas);
+
+                $("#cargando-recetas").hide();
+
+            })
+
+            .catch(function () {
+
+                console.log("No se han podido cargar las recetas.");
+
+            });
+
+    }
 
 
 
