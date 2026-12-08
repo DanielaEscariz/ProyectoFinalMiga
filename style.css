@@ -818,6 +818,10 @@
             min-height: 280px;
         }
 
+        #error-recetas .estado-listado__icono {
+            color: #A65349;
+        }
+
 
 
 

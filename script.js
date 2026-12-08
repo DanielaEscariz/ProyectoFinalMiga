@@ -269,7 +269,6 @@ AOS.init({
     var busqueda = parametros.get("busqueda");
     console.log(busqueda);
 
-// Prueba con pollo: luego lo cambio para hacer búsquedas de verdad. 
         fetch(api + "search.php?s=" + encodeURIComponent(busqueda))
 
             .then(function (respuesta) {
@@ -281,6 +280,13 @@ AOS.init({
             .then(function (datos) {
 
                 var recetas = datos.meals;
+                    if (!recetas) {
+                        $("#cargando-recetas").hide();
+                        $("#contador-recetas").text("0 recetas encontradas");
+                        $("#sin-resultados").removeAttr("hidden");
+                        return;
+                    }   
+
                 var tarjetas = "";
 
                 for (var i = 0; i < recetas.length; i++) {
@@ -303,12 +309,17 @@ AOS.init({
                 }
 
                 $("#listado-recetas").html(tarjetas);
+                    $("#contador-recetas").text(recetas.length + " recetas encontradas");
 
                 $("#cargando-recetas").hide();
 
             })
 
             .catch(function () {
+
+                $("#cargando-recetas").hide();
+
+                $("#error-recetas").removeAttr("hidden");
 
                 console.log("No se han podido cargar las recetas.");
 
