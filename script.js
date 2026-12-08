@@ -267,9 +267,23 @@ AOS.init({
 
     var parametros = new URLSearchParams(window.location.search);
     var busqueda = parametros.get("busqueda");
+    
+    var ingrediente = parametros.get("ingrediente");
     console.log(busqueda);
 
-        fetch(api + "search.php?s=" + encodeURIComponent(busqueda))
+            var url;
+
+            if (ingrediente) {
+
+                url = api + "filter.php?i=" + encodeURIComponent(ingrediente);
+
+            } else {
+
+                url = api + "search.php?s=" + encodeURIComponent(busqueda);
+
+            }
+
+            fetch(url)
 
             .then(function (respuesta) {
 
@@ -292,7 +306,7 @@ AOS.init({
                 for (var i = 0; i < recetas.length; i++) {
 
                     tarjetas +=
-                        '<a class="tarjeta-receta" href="detalle.html?id=' + recetas[i].idMeal + '">' +
+                        '<a class="tarjeta-receta" data-aos="fade-up" href="detalle.html?id=' + recetas[i].idMeal + '">' +
 
                             '<div class="tarjeta-receta__imagen">' +
                                 '<img src="' + recetas[i].strMealThumb + '" alt="' + recetas[i].strMeal + '">' +
