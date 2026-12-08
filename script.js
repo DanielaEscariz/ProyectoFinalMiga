@@ -358,6 +358,10 @@ if (aleatorio === "true") {
 
     url = api + "random.php";
 
+    $('.menu__enlace[href="detalle.html?aleatorio=true"]')
+        .addClass("activo")
+        .attr("aria-current", "page");
+
 } else {
 
     url = api + "lookup.php?i=" + encodeURIComponent(id);
@@ -376,7 +380,17 @@ fetch(url)
     })
 
     .then(function (datos) {
-        var receta = datos.meals[0];
+        if (!datos.meals || datos.meals.length === 0) {
+
+            $("#cargando-detalle").hide();
+
+            $("#error-detalle").removeAttr("hidden");
+
+            return;
+
+        }
+
+    var receta = datos.meals[0];
 
         $("#nombre-receta").text(receta.strMeal);
         $("#categoria-receta").text(receta.strCategory + " · " + receta.strArea);
@@ -445,7 +459,12 @@ fetch(url)
 
     })
 
+
     .catch(function () {
+
+        $("#cargando-detalle").hide();
+
+        $("#error-detalle").removeAttr("hidden");
 
         console.log("No se ha podido cargar la receta.");
 
