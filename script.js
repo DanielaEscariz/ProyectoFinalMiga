@@ -343,6 +343,60 @@ AOS.init({
 
 
 
+/* ============ DETALLE DE RECETA: DANI ============ */
+
+if ($("#detalle").length > 0) {
+
+    var parametros = new URLSearchParams(window.location.search);
+    var id = parametros.get("id");
+    var aleatorio = parametros.get("aleatorio");
+
+
+var url;
+
+if (aleatorio === "true") {
+
+    url = api + "random.php";
+
+} else {
+
+    url = api + "lookup.php?i=" + encodeURIComponent(id);
+
+}
+}
+
+// Obtener los datos de la receta
+
+fetch(url)
+
+    .then(function (respuesta) {
+
+        return respuesta.json();
+
+    })
+
+    .then(function (datos) {
+        var receta = datos.meals[0];
+
+        $("#nombre-receta").text(receta.strMeal);
+        $("#categoria-receta").text(receta.strCategory + " · " + receta.strArea);
+
+
+        $("#imagen-receta").html(
+            '<img src="' + receta.strMealThumb + '" alt="' + receta.strMeal + '">'
+        );
+
+        $("#cargando-detalle").hide();
+
+        $("#contenido-detalle").removeAttr("hidden");
+
+    })
+
+    .catch(function () {
+
+        console.log("No se ha podido cargar la receta.");
+
+    });
 
 
 
