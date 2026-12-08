@@ -367,7 +367,6 @@ if (aleatorio === "true") {
     url = api + "lookup.php?i=" + encodeURIComponent(id);
 
 }
-}
 
 // Obtener los datos de la receta
 
@@ -441,10 +440,10 @@ fetch(url)
         // Mostrar las instrucciones de preparación
 
         $("#instrucciones-receta").text(receta.strInstructions);
-        
-
+    
 
         var video = receta.strYoutube;
+
         if (video && video.indexOf("https://www.youtube.com/watch?v=") === 0) {
 
             $("#enlace-video").attr("href", video);
@@ -453,12 +452,13 @@ fetch(url)
         }
 
 
-        $("#cargando-detalle").hide();
 
+        $("#cargando-detalle").hide();
         $("#contenido-detalle").removeAttr("hidden");
 
-    })
+        AOS.refreshHard();
 
+    })
 
     .catch(function () {
 
@@ -470,6 +470,7 @@ fetch(url)
 
     });
 
+} 
 
 
 
@@ -477,26 +478,4 @@ fetch(url)
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-});
+}); 
