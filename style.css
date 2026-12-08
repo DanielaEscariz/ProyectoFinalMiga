@@ -155,6 +155,21 @@
         transform: translateY(0);
     }
 
+
+    /* Menú activo desde Listado */
+    #listado .menu__enlace.activo--inicio {
+        background-color: var(--color-inicio);
+    }
+
+    #listado .menu__enlace.activo--ingredientes {
+        background-color: var(--color-ingredientes);
+    }
+
+    #listado .menu__enlace.activo--explorar {
+        background-color: var(--color-explorar);
+    }
+
+
     
     /* PARA LOS BUSCADORES COMPARTIDOS */
 /* ============ BUSCADORES ============ */
@@ -648,7 +663,164 @@
 
 
 
+/* DANI: LISTADO DE RECETAS */
+        /* Cabecera del listado */
 
+        .listado__cabecera {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .enlace-volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-principal);
+            margin-bottom: 8px;
+            transition: color var(--transicion);
+        }
+
+        .enlace-volver .material-symbols-rounded {
+            font-size: 20px;
+        }
+
+        .enlace-volver:hover {
+            color: var(--color-texto);
+            text-decoration: underline;
+        }
+
+        .listado__descripcion {
+            max-width: 640px;
+        }
+
+
+        /* Resultados de búsqueda */
+        .contador-recetas {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .contador-recetas:empty {
+            display: none;
+        }
+
+
+        /* Grid de recetas */
+        .grid-recetas {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: var(--separacion-grid);
+        }
+
+
+        /* Tarjetas de recetas */
+        .tarjeta-receta {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0;
+            padding: 12px;
+            background-color: var(--color-blanco);
+            border-radius: var(--radio-l);
+            transition: transform var(--transicion),
+                        box-shadow var(--transicion);
+        }
+
+        .tarjeta-receta__imagen {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background-color: var(--color-neutro);
+            border-radius: var(--radio-m);
+            overflow: hidden;
+        }
+
+        .tarjeta-receta__imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tarjeta-receta__nombre {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.4;
+            overflow-wrap: break-word;
+        }
+
+        .tarjeta-receta__enlace {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-principal);
+            margin-top: auto;
+            padding-top: 16px;
+        }
+
+        .tarjeta-receta:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        .tarjeta-receta:hover .tarjeta-receta__enlace {
+            text-decoration: underline;
+        }
+
+
+        /* Estados de error y sin resultados */
+        .estado-listado {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            min-height: 320px;
+            padding: 48px 24px;
+            text-align: center;
+            background-color: var(--color-blanco);
+            border-radius: var(--radio-l);
+        }
+
+        .estado-listado[hidden] {
+            display: none;
+        }
+
+        .estado-listado__icono {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            font-size: 32px;
+            color: var(--color-principal);
+            background-color: var(--color-ingredientes);
+            border-radius: var(--radio-circular);
+        }
+
+        #error-recetas .estado-listado__icono {
+            background-color: var(--color-explorar);
+        }
+
+        .estado-listado p {
+            max-width: 400px;
+        }
+
+        .estado-listado .boton {
+            margin-top: 8px;
+        }
+
+
+        /* Estado de carga del listado */
+        #cargando-recetas {
+            min-height: 280px;
+        }
+
+        #error-recetas .estado-listado__icono {
+            color: #A65349;
+        }
 
 
 
@@ -721,7 +893,6 @@
 
 
     /* INICIO: DANI */
-        /* Cabecera y menú */
         .cabecera {
             flex-direction: column;
             align-items: stretch;
@@ -796,6 +967,18 @@
             flex-direction: column;
             align-items: flex-start;
         }
+
+
+    /* LISTADO DE RECETAS: DANI*/
+        .grid-recetas {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .estado-listado {
+            padding: 32px 24px;
+        }
+
+
         
 
 }
@@ -855,6 +1038,46 @@
         .tarjeta-descubrimiento__imagen {
             aspect-ratio: 16 / 9;
         }
+
+
+
+    /* LISTADO DE RECETAS: DANI */
+        .listado__cabecera {
+            gap: 12px;
+        }
+
+        .grid-recetas {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .contador-recetas {
+            margin-bottom: 16px;
+        }
+
+        .tarjeta-receta {
+            padding: 10px;
+            gap: 8px;
+        }
+
+        .tarjeta-receta__nombre {
+            font-size: 14px;
+        }
+
+        .tarjeta-receta__enlace {
+            font-size: 13px;
+            padding-top: 12px;
+        }
+
+        .estado-listado {
+            min-height: 280px;
+            padding: 24px 16px;
+        }
+
+        #cargando-recetas {
+            min-height: 220px;
+        }
+
+
 
 
 

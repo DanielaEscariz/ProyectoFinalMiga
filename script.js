@@ -81,38 +81,41 @@ $(document).ready(function () {
 
 
 
+
     /* ============ BUSCADOR DE INICIO ============ */
+    // Lo he modificado porque antes nos llevaba al listado de ingredientes únicamente, así que ahora mediante esta búsqueda pintaremos resultados varios en un listado
 
     var formulario = $("#form-buscar");
-    var campoIngrediente = $("#buscar-ingrediente");
+    var campoBusqueda = $("#buscar-receta");
     var avisoBuscador = $("#aviso-buscador");
 
-
-    /* Validar el formulario */
     formulario.on("submit", function (evento) {
-        var ingrediente = campoIngrediente.val().trim();
 
-        if (ingrediente === "") {
+        var busqueda = campoBusqueda.val().trim();
+
+        if (busqueda === "") {
+
             evento.preventDefault();
-            avisoBuscador.text("Escribe un ingrediente para empezar.");
 
-            campoIngrediente.attr("aria-invalid", "true");
+            avisoBuscador.text("Escribe algo para empezar.");
 
-            campoIngrediente.focus();
+            campoBusqueda.attr("aria-invalid", "true");
+            campoBusqueda.focus();
 
         } else {
-            avisoBuscador.text("");
 
-            campoIngrediente.removeAttr("aria-invalid");
-            campoIngrediente.val(ingrediente);
+            avisoBuscador.text("");
+            campoBusqueda.removeAttr("aria-invalid");
+            campoBusqueda.val(busqueda);
+
         }
 
     });
 
-    campoIngrediente.on("input", function () {
-        avisoBuscador.text("");
+    campoBusqueda.on("input", function () {
 
-        campoIngrediente.removeAttr("aria-invalid");
+        avisoBuscador.text("");
+        campoBusqueda.removeAttr("aria-invalid");
 
     });
 
@@ -121,6 +124,9 @@ $(document).ready(function () {
 
     /* ============ API THEMEALDB ============ */
     var api = "https://www.themealdb.com/api/json/v1/1/";
+
+
+
 
 
     /* ============ INGREDIENTES DE INICIO ============ */
@@ -188,6 +194,8 @@ $(document).ready(function () {
 
     }
 
+
+
     /* ============ FOTOS DE INICIO ============ */
 
     function cargarImagen(contenedor) {     
@@ -209,7 +217,7 @@ $(document).ready(function () {
 
                 $(contenedor).html(imagen);
                 // El SimpleParallax lo meto aquí porque en el html no está la imagen como tal (después de solicitar la imagen a la Api, meto el efecto)
-                
+
                     if (contenedor === "#imagen-hero") {
 
                         var imagenes = document.querySelectorAll("#imagen-hero img");
@@ -254,6 +262,84 @@ AOS.init({
 
 
 
+/* ============ LISTADO DE RECETAS: DANI ============ */
+    if ($("#listado").length > 0) {
+
+    var parametros = new URLSearchParams(window.location.search);
+    var busqueda = parametros.get("busqueda");
+    
+    var ingrediente = parametros.get("ingrediente");
+    console.log(busqueda);
+
+            var url;
+
+            if (ingrediente) {
+
+                url = api + "filter.php?i=" + encodeURIComponent(ingrediente);
+
+            } else {
+
+                url = api + "search.php?s=" + encodeURIComponent(busqueda);
+
+            }
+
+            fetch(url)
+
+            .then(function (respuesta) {
+
+                return respuesta.json();
+
+            })
+
+            .then(function (datos) {
+
+                var recetas = datos.meals;
+                    if (!recetas) {
+                        $("#cargando-recetas").hide();
+                        $("#contador-recetas").text("0 recetas encontradas");
+                        $("#sin-resultados").removeAttr("hidden");
+                        return;
+                    }   
+
+                var tarjetas = "";
+
+                for (var i = 0; i < recetas.length; i++) {
+
+                    tarjetas +=
+                        '<a class="tarjeta-receta" data-aos="fade-up" href="detalle.html?id=' + recetas[i].idMeal + '">' +
+
+                            '<div class="tarjeta-receta__imagen">' +
+                                '<img src="' + recetas[i].strMealThumb + '" alt="' + recetas[i].strMeal + '">' +
+                            '</div>' +
+
+                            '<h3 class="tarjeta-receta__nombre">' +
+                                recetas[i].strMeal +
+                            '</h3>' +
+
+                            '<span class="tarjeta-receta__enlace">Ver receta</span>' +
+
+                        '</a>';
+
+                }
+
+                $("#listado-recetas").html(tarjetas);
+                    $("#contador-recetas").text(recetas.length + " recetas encontradas");
+
+                $("#cargando-recetas").hide();
+
+            })
+
+            .catch(function () {
+
+                $("#cargando-recetas").hide();
+
+                $("#error-recetas").removeAttr("hidden");
+
+                console.log("No se han podido cargar las recetas.");
+
+            });
+
+    }
 
 
 
