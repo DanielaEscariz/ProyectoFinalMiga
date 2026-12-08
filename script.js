@@ -410,10 +410,10 @@ fetch(url)
                             '</span>' +
                         '</label>' +
                     '</li>';
-
             }
 
         }
+
 
         $("#lista-ingredientes").html(ingredientes);
         
@@ -422,6 +422,12 @@ fetch(url)
             $(this).parent().toggleClass("marcado");
 
         });
+
+
+// Mostrar las instrucciones de preparación
+
+$("#instrucciones-receta").text(receta.strInstructions);
+        
 
         $("#cargando-detalle").hide();
 
