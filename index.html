@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>miga. | Inicio</title>
+    <meta name="description" content="Descubre recetas con los ingredientes que tienes en casa.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+
+    <!-- Google Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- Librería AOS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="inicio">
+
+    <!-- ==================== DANI: CABECERA  ==================== -->
+
+    <header class="cabecera">
+
+        <div class="cabecera__barra">
+
+            <a href="index.html" class="logo">miga.</a>
+
+            <!-- Menú hamburguesa para tablet y móvil -->
+
+            <button type="button" class="menu-btn"
+                    aria-label="Abrir menú"
+                    aria-controls="menu"
+                    aria-expanded="false">
+
+                <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+
+            </button>
+
+        </div>
+
+        <nav class="menu" id="menu" aria-label="Navegación principal">
+
+            <a href="index.html" class="menu__enlace activo" aria-current="page">
+                <span class="material-symbols-rounded" aria-hidden="true">home</span>
+                Inicio
+            </a>
+
+            <a href="ingredientes.html" class="menu__enlace">
+                <span class="material-symbols-rounded" aria-hidden="true">nutrition</span>
+                Ingredientes
+            </a>
+
+            <a href="explorar.html" class="menu__enlace">
+                <span class="material-symbols-rounded" aria-hidden="true">explore</span>
+                Explorar
+            </a>
+
+            <a href="detalle.html?aleatorio=true" class="menu__enlace">
+                <span class="material-symbols-rounded" aria-hidden="true">shuffle</span>
+                Sorpréndeme
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ==================== DANI CONTENIDO PRINCIPAL ==================== -->
+
+    <main class="contenedor">
+
+
+        <!-- ==================== DANI HERO ==================== -->
+
+        <section class="hero">
+
+            <div class="hero__contenido">
+
+                <p class="etiqueta">COCINA A TU RITMO</p>
+
+                <h1>Todo empieza con un ingrediente.</h1>
+
+                <p class="hero__texto">
+                    Descubre qué cocinar con lo que tienes en casa.
+                    Nuevos sabores, pequeñas ideas y muchas ganas de disfrutar.
+                </p>
+
+                <!-- Buscador de ingredientes -->
+
+                <form class="buscador" id="form-buscar"
+                    action="ingredientes.html" method="get" role="search">
+
+                    <span class="material-symbols-rounded"
+                        aria-hidden="true">search</span>
+
+                    <input type="search"
+                        id="buscar-ingrediente"
+                        name="busqueda"
+                        placeholder="¿Qué tienes en casa?"
+                        aria-label="Buscar ingrediente"
+                        aria-describedby="aviso-buscador">
+
+                    <button type="submit"
+                            class="buscador__boton"
+                            aria-label="Buscar">
+
+                        <span class="material-symbols-rounded"
+                            aria-hidden="true">arrow_forward</span>
+
+                    </button>
+
+                </form>
+
+                <p class="aviso-buscador"
+                id="aviso-buscador"
+                role="status"></p>
+
+
+            </div>
+
+            <!-- Imagen de la API con efecto SimpleParallax -->
+
+            <div class="hero__imagen" id="imagen-hero" data-aos="fade"></div>
+
+        </section>
+
+
+        <!-- ==================== DANI INGREDIENTES ==================== -->
+
+        <section class="seccion" id="seccion-ingredientes">
+
+            <div class="seccion__cabecera" data-aos="fade-up">
+
+                <div class="seccion__texto">
+
+                    <h2>Lo que tienes a mano</h2>
+
+                    <p>Elige un ingrediente y descubre todas sus posibilidades.</p>
+
+                </div>
+
+                <a href="ingredientes.html" class="boton boton--ingredientes">
+
+                    Ver ingredientes
+
+                    <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+
+                </a>
+
+            </div>
+
+            <!-- Estado de carga -->
+
+            <div class="cargando" id="cargando-ingredientes" role="status">
+
+                <span class="spinner" aria-hidden="true"></span>
+                <p>Cargando ingredientes...</p>
+
+            </div>
+
+            <!-- Mensajes de error -->
+
+            <p class="estado" id="estado-ingredientes" role="status"></p>
+
+            <!-- Pintamos los seis ingredientes de la API con JavaScript -->
+
+            <div class="grid-ingredientes" id="ingredientes-populares" data-aos="fade-up"></div>
+
+        </section>
+
+
+        <!-- ============ DESCUBRIMIENTO ============ -->
+
+        <section class="seccion" id="descubrimiento">
+
+            <h2 data-aos="fade-up">¿Qué te apetece hoy?</h2>
+
+            <div class="grid-descubrimiento">
+
+                <!-- Tarjeta Explorar -->
+
+                <article class="tarjeta-descubrimiento" data-aos="fade-up">
+
+                    <div class="tarjeta-descubrimiento__imagen"
+                        id="imagen-explorar"></div>
+
+                    <div class="tarjeta-descubrimiento__contenido">
+
+                        <h3>Un mundo de sabores</h3>
+
+                        <p>Viaja por cocinas, categorías y nuevas ideas.</p>
+
+                        <a href="explorar.html"
+                        class="boton boton--explorar">
+
+                            Explorar recetas
+
+                            <span class="material-symbols-rounded"
+                                aria-hidden="true">arrow_forward</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Tarjeta Sorpréndeme -->
+
+                <article class="tarjeta-descubrimiento"  data-aos="fade-up" data-aos-delay="150">
+
+                    <div class="tarjeta-descubrimiento__imagen"
+                        id="imagen-aleatoria"></div>
+
+                    <div class="tarjeta-descubrimiento__contenido">
+
+                        <h3>Deja que miga. elija</h3>
+
+                        <p>A veces las mejores recetas son las que no esperabas.</p>
+
+                        <a href="detalle.html?aleatorio=true"
+                        class="boton boton--aleatorio">
+
+                            Sorpréndeme
+
+                            <span class="material-symbols-rounded"
+                                aria-hidden="true">arrow_forward</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ==================== DANI FOOTER ==================== -->
+
+    <footer class="footer">
+
+        <div class="footer__contenido">
+
+            <div class="footer__marca">
+
+                <a href="index.html" class="logo">miga.</a>
+
+                <p>Todo empieza con un ingrediente.</p>
+
+            </div>
+
+            <nav class="footer__menu" aria-label="Navegación del pie de página">
+
+                <a href="index.html">Inicio</a>
+
+                <a href="ingredientes.html">Ingredientes</a>
+
+                <a href="explorar.html">Explorar</a>
+
+            </nav>
+
+        </div>
+
+        <div class="footer__creditos">
+
+            <p>
+                Proyecto Final UDIT 2026 · API
+                <a href="https://www.themealdb.com/" target="_blank" rel="noopener">TheMealDB</a>
+            </p>
+
+            <p>Victoria Eng · Daniela Escariz</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ==================== LIBRERÍAS ==================== -->
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- AOS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- SimpleParallax -->
+    <script src="https://cdn.jsdelivr.net/npm/simple-parallax-js@7.0.0/dist/vanilla/simpleParallaxVanilla.umd.js"></script>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
