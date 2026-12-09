@@ -72,6 +72,58 @@
 
     </header>
 
+    <main>
+
+        <section class="hero">
+
+            <div class="hero__contenido">
+
+             <p class="etiqueta">DESCUBRE ALGO NUEVO</p>
+
+                <h1>Un mundo de sabores.</h1>
+
+             <p class="hero__texto">Encuentra tu próxima receta favorita, a tu manera.</p>
+
+        <!-- Buscador de recetas - lleva al listado de Dani -->
+
+        <form class="buscador" id="form-recetas"
+            action="listado.html" method="get" role="search">
+
+            <span class="material-symbols-rounded"
+                aria-hidden="true">search</span>
+
+            <input type="search"
+                id="buscar-receta"
+                name="busqueda"
+                placeholder="Buscar una receta"
+                aria-label="Buscar receta"
+                aria-describedby="aviso-recetas">
+
+            <button type="submit"
+                    class="buscador__boton"
+                    aria-label="Buscar">
+
+                <span class="material-symbols-rounded"
+                    aria-hidden="true">arrow_forward</span>
+
+            </button>
+
+        </form>
+
+        <p class="aviso-buscador"
+        id="aviso-recetas"
+        role="status"></p>
+
+    </div>
+
+    <!-- Receta al azar de la API, se pinta con JavaScript -->
+
+    <div class="hero__imagen" id="receta-destacada" data-aos="fade"></div>
+
+    </section>
+
+    </main>
+
     <!-- FOOTER (copiado de index.html)  -->
 
     <footer class="footer">
