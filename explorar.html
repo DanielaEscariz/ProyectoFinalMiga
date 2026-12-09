@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>miga. | Explorar</title>
+    <meta name="description" content="Explora recetas por categoría y por cocinas del mundo.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+
+    <!-- Google Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- Librería AOS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="explorar">
+
+    <!--  CABECERA (copiada de index.html) -->
+
+    <header class="cabecera">
+
+        <div class="cabecera__barra">
+
+            <a href="index.html" class="logo">miga.</a>
+
+            <!-- Menú hamburguesa para tablet y móvil -->
+
+            <button type="button" class="menu-btn"
+                    aria-label="Abrir menú"
+                    aria-controls="menu"
+                    aria-expanded="false">
+
+                <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+
+            </button>
+
+        </div>
+
+        <nav class="menu" id="menu" aria-label="Navegación principal">
+
+            <a href="index.html" class="menu__enlace">
+                <span class="material-symbols-rounded" aria-hidden="true">home</span>
+                Inicio
+            </a>
+
+            <a href="ingredientes.html" class="menu__enlace">
+                <span class="material-symbols-rounded" aria-hidden="true">nutrition</span>
+                Ingredientes
+            </a>
+
+            <a href="explorar.html" class="menu__enlace activo" aria-current="page">
+                <span class="material-symbols-rounded" aria-hidden="true">explore</span>
+                Explorar
+            </a>
+
+            <a href="detalle.html?aleatorio=true" class="menu__enlace">
+                <span class="material-symbols-rounded" aria-hidden="true">shuffle</span>
+                Sorpréndeme
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- FOOTER (copiado de index.html)  -->
+
+    <footer class="footer">
+
+        <div class="footer__contenido">
+
+            <div class="footer__marca">
+
+                <a href="index.html" class="logo">miga.</a>
+
+                <p>Todo empieza con un ingrediente.</p>
+
+            </div>
+
+            <nav class="footer__menu" aria-label="Navegación del pie de página">
+
+                <a href="index.html">Inicio</a>
+
+                <a href="ingredientes.html">Ingredientes</a>
+
+                <a href="explorar.html">Explorar</a>
+
+            </nav>
+
+        </div>
+
+        <div class="footer__creditos">
+
+            <p>
+                Proyecto Final UDIT 2026 · API
+                <a href="https://www.themealdb.com/" target="_blank" rel="noopener">TheMealDB</a>
+            </p>
+
+            <p>Victoria Eng · Daniela Escariz</p>
+
+        </div>
+
+    </footer>
+
+
+    <!--  LIBRERÍAS  -->
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- AOS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- SimpleParallax -->
+    <script src="https://cdn.jsdelivr.net/npm/simple-parallax-js@7.0.0/dist/vanilla/simpleParallaxVanilla.umd.js"></script>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
