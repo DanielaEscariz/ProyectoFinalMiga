@@ -287,7 +287,8 @@ $(document).ready(function () {
         "Ginger": "Jengibre",
         "Bacon": "Beicon",
         "Tuna": "Atún",
-        "Peas": "Guisantes"
+        "Peas": "Guisantes",
+        "Bay Leaf": "Laurel",
     };
 
     for (var clave in masTraducciones) {
@@ -375,8 +376,18 @@ $(document).ready(function () {
                     $("#estado-despensa").text("Ahora mismo no hay ingredientes disponibles.");
                     return;
                 }
+                var traducidos = [];
+                var resto = [];
 
-                todosLosIngredientes = datos.meals;
+                for (var i = 0; i < datos.meals.length; i++) {
+                    if (traducciones[datos.meals[i].strIngredient]) {
+                        traducidos.push(datos.meals[i]);
+                    } else {
+                        resto.push(datos.meals[i]);
+                    }
+                }
+
+                todosLosIngredientes = traducidos.concat(resto);
 
                 pintarIngredientes(todosLosIngredientes);
             })
