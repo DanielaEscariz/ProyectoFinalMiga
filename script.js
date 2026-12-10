@@ -242,6 +242,65 @@ $(document).ready(function () {
     }
 
 
+/* VICTORIA: INGREDIENTES  */
+
+    var masTraducciones = {
+        "Tomato": "Tomate",
+        "Lime": "Lima",
+        "Onion": "Cebolla",
+        "Onions": "Cebollas",
+        "Red Onions": "Cebolla morada",
+        "Potatoes": "Patatas",
+        "Red Pepper": "Pimiento rojo",
+        "Green Pepper": "Pimiento verde",
+        "Rice": "Arroz",
+        "Chicken": "Pollo",
+        "Chicken Breast": "Pechuga de pollo",
+        "Eggs": "Huevos",
+        "Egg": "Huevo",
+        "Salmon": "Salmón",
+        "Beef": "Ternera",
+        "Pork": "Cerdo",
+        "Lamb": "Cordero",
+        "Prawns": "Gambas",
+        "Mushrooms": "Champiñones",
+        "Spinach": "Espinacas",
+        "Courgettes": "Calabacines",
+        "Cucumber": "Pepino",
+        "Lettuce": "Lechuga",
+        "Cheese": "Queso",
+        "Milk": "Leche",
+        "Butter": "Mantequilla",
+        "Flour": "Harina",
+        "Sugar": "Azúcar",
+        "Honey": "Miel",
+        "Olive Oil": "Aceite de oliva",
+        "Basil": "Albahaca",
+        "Parsley": "Perejil",
+        "Bread": "Pan",
+        "Pasta": "Pasta",
+        "Chickpeas": "Garbanzos",
+        "Apple": "Manzana",
+        "Banana": "Plátano",
+        "Strawberries": "Fresas",
+        "Chocolate": "Chocolate",
+        "Ginger": "Jengibre",
+        "Bacon": "Beicon",
+        "Tuna": "Atún",
+        "Peas": "Guisantes"
+    };
+
+    for (var clave in masTraducciones) {
+        traducciones[clave] = masTraducciones[clave];
+    }
+
+ function traducir(nombre) {
+        if (traducciones[nombre]) {
+            return traducciones[nombre];
+        }
+
+        return nombre;
+    }  
 /* ============ ANIMACIONES AOS ============ */
 
 AOS.init({
@@ -249,6 +308,8 @@ AOS.init({
     offset: 50,
     once: true
 });
+
+
 
 
 
