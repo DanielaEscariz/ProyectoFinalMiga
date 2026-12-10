@@ -301,6 +301,13 @@ $(document).ready(function () {
 
         return nombre;
     }
+
+
+    var todosLosIngredientes = [];
+    var ingredientesFiltrados = [];  
+    var mostrados = 0;              
+    var porPagina = 24;          
+
     
  function crearTarjetaIngrediente(ingrediente) {
         var nombre = ingrediente.strIngredient;
@@ -316,7 +323,77 @@ $(document).ready(function () {
     }    
 
 
-    
+    function pintarMasIngredientes() {
+        var hasta = mostrados + porPagina;
+
+        if (hasta > ingredientesFiltrados.length) {
+            hasta = ingredientesFiltrados.length;
+        }
+
+        var tarjetas = "";
+
+        for (var i = mostrados; i < hasta; i++) {
+            tarjetas += crearTarjetaIngrediente(ingredientesFiltrados[i]);
+        }
+
+        $("#lista-ingredientes").append(tarjetas);
+        mostrados = hasta;
+
+        $("#contador-ingredientes").text(mostrados + " de " + ingredientesFiltrados.length + " ingredientes");
+
+        /* El botón solo se ve si quedan ingredientes */
+        if (mostrados < ingredientesFiltrados.length) {
+            $("#cargar-mas").show();
+        } else {
+            $("#cargar-mas").hide();
+        }
+    }
+
+    function pintarIngredientes(lista) {
+        ingredientesFiltrados = lista;
+        mostrados = 0;
+
+        $("#lista-ingredientes").empty();
+        $("#estado-despensa").text("");
+
+        pintarMasIngredientes();
+    }
+
+    function cargarIngredientes() {
+        $("#cargar-mas").hide();
+
+        fetch(api + "list.php?i=list")
+
+            .then(function (respuesta) {
+                return respuesta.json();
+            })
+
+            .then(function (datos) {
+                $("#cargando-despensa").hide();
+
+                if (!datos.meals) {
+                    $("#estado-despensa").text("Ahora mismo no hay ingredientes disponibles.");
+                    return;
+                }
+
+                todosLosIngredientes = datos.meals;
+
+                pintarIngredientes(todosLosIngredientes);
+            })
+
+            .catch(function () {
+                $("#cargando-despensa").hide();
+                $("#estado-despensa").text("No se han podido cargar los ingredientes. Revisa tu conexión y recarga la página.");
+            });
+    }
+
+
+    if ($("#lista-ingredientes").length > 0) {
+
+        cargarIngredientes();
+
+    }
+
 /* ============ ANIMACIONES AOS ============ */
 
 AOS.init({
