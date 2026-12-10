@@ -711,7 +711,14 @@
             justify-content: center;
             margin-top: var(--espacio-xl);
         }
-        
+
+        #ingredientes .tarjeta-ingrediente {
+            animation: aparecer 0.6s ease backwards;
+        }
+
+         #ingredientes .tarjeta-ingrediente.aos-animate:hover {
+            transform: translateY(-4px);
+        }
 /* ============ VICTORIA: EXPLORAR ============ */
 
 

@@ -315,7 +315,7 @@ $(document).ready(function () {
         var nombreEs = traducir(nombre);
         var imagen = "https://www.themealdb.com/images/ingredients/" + encodeURIComponent(nombre) + "-small.png";
 
-        return '<a class="tarjeta-ingrediente" href="listado.html?ingrediente=' + encodeURIComponent(nombre) + '">' +
+        return '<a class="tarjeta-ingrediente" href="listado.html?ingrediente=' + encodeURIComponent(nombre) + '" data-aos="fade-up">' +
                     '<div class="tarjeta-ingrediente__imagen">' +
                         '<img src="' + imagen + '" alt="' + nombreEs + '" loading="lazy">' +
                     '</div>' +
@@ -339,6 +339,8 @@ $(document).ready(function () {
 
         $("#lista-ingredientes").append(tarjetas);
         mostrados = hasta;
+
+        AOS.refreshHard();
 
         $("#contador-ingredientes").text(mostrados + " de " + ingredientesFiltrados.length + " ingredientes");
 
@@ -430,8 +432,6 @@ $(document).ready(function () {
                 } else {
                     pintarIngredientes(todosLosIngredientes);
                 }
-
-                pintarIngredientes(todosLosIngredientes);
             })
 
             .catch(function () {
