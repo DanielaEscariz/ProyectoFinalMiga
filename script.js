@@ -300,7 +300,23 @@ $(document).ready(function () {
         }
 
         return nombre;
-    }  
+    }
+    
+ function crearTarjetaIngrediente(ingrediente) {
+        var nombre = ingrediente.strIngredient;
+        var nombreEs = traducir(nombre);
+        var imagen = "https://www.themealdb.com/images/ingredients/" + encodeURIComponent(nombre) + "-small.png";
+
+        return '<a class="tarjeta-ingrediente" href="listado.html?ingrediente=' + encodeURIComponent(nombre) + '">' +
+                    '<div class="tarjeta-ingrediente__imagen">' +
+                        '<img src="' + imagen + '" alt="' + nombreEs + '" loading="lazy">' +
+                    '</div>' +
+                    '<p class="tarjeta-ingrediente__nombre">' + nombreEs + '</p>' +
+                '</a>';
+    }    
+
+
+    
 /* ============ ANIMACIONES AOS ============ */
 
 AOS.init({
