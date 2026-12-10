@@ -422,6 +422,15 @@ $(document).ready(function () {
 
                 todosLosIngredientes = traducidos.concat(resto);
 
+                var busqueda = new URLSearchParams(window.location.search).get("busqueda");
+
+                if (busqueda) {
+                    $("#filtro-ingredientes").val(busqueda);
+                    filtrarIngredientes(busqueda);
+                } else {
+                    pintarIngredientes(todosLosIngredientes);
+                }
+
                 pintarIngredientes(todosLosIngredientes);
             })
 
