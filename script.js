@@ -360,6 +360,39 @@ $(document).ready(function () {
         pintarMasIngredientes();
     }
 
+    function filtrarIngredientes(texto) {
+        texto = texto.trim().toLowerCase();
+
+        if (texto === "") {
+            pintarIngredientes(todosLosIngredientes);
+            return;
+        }
+
+        var resultado = [];
+
+        for (var i = 0; i < todosLosIngredientes.length; i++) {
+            var nombre = todosLosIngredientes[i].strIngredient;
+
+            /* Buscamos en el nombre en inglés y en el traducido */
+            var enIngles = nombre.toLowerCase().indexOf(texto) !== -1;
+            var enEspanol = traducir(nombre).toLowerCase().indexOf(texto) !== -1;
+
+            if (enIngles || enEspanol) {
+                resultado.push(todosLosIngredientes[i]);
+            }
+        }
+
+        if (resultado.length === 0) {
+            $("#lista-ingredientes").empty();
+            $("#cargar-mas").hide();
+            $("#contador-ingredientes").text("");
+            $("#estado-despensa").text("No hay ingredientes que coincidan con «" + texto + "». Prueba en español o en inglés: «pollo», «chicken»...");
+            return;
+        }
+
+        pintarIngredientes(resultado);
+    }
+
     function cargarIngredientes() {
         $("#cargar-mas").hide();
 
@@ -403,6 +436,15 @@ $(document).ready(function () {
 
         cargarIngredientes();
 
+        $("#filtro-ingredientes").on("input", function () {
+            filtrarIngredientes($(this).val());
+        });
+
+        $("#form-ingredientes").on("submit", function (evento) {
+            evento.preventDefault();
+        });
+
+        $("#cargar-mas").on("click", pintarMasIngredientes);
     }
 
 /* ============ ANIMACIONES AOS ============ */
