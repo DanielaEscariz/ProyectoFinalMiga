@@ -557,27 +557,7 @@
             margin-top: auto;
         }
 
-    /* VICTORIA: INGREDIENTES  */
-        .despensa {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 24px;
-        }
 
-        .despensa h1 {
-            font-size: var(--tamano-hero);
-        }
-
-        .despensa .buscador {
-            max-width: 540px;
-        }
-         
-        .cargar-mas {
-            display: flex;
-            justify-content: center;
-            margin-top: var(--espacio-xl);
-        }
 
     /* ============ FOOTER ============ */
         .footer {
@@ -711,7 +691,27 @@
 
 /* ============ VICTORIA: INGREDIENTES ============ */
 
+        .despensa {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+        }
 
+        .despensa h1 {
+            font-size: var(--tamano-hero);
+        }
+
+        .despensa .buscador {
+            max-width: 540px;
+        }
+         
+        .cargar-mas {
+            display: flex;
+            justify-content: center;
+            margin-top: var(--espacio-xl);
+        }
+        
 /* ============ VICTORIA: EXPLORAR ============ */
 
 
