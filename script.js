@@ -580,7 +580,58 @@ $(document).ready(function () {
             });
     }
 
+    var todasLasCocinas = [];   
+    var cocinasMostradas = 0;   
+    var cocinasPorVez = 6;   
+
+    function desordenar(lista) {
+        for (var i = lista.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+
+            var temporal = lista[i];
+            lista[i] = lista[j];
+            lista[j] = temporal;
+        }
+
+        return lista;
+    }
+
+
+    
+    function crearBotonCocina(cocina) {
+        return '<button type="button" class="cocina" data-cocina="' + cocina + '"' +
+                    ' aria-controls="panel-cocina" aria-expanded="false">' +
+                    '<span class="material-symbols-rounded" aria-hidden="true">explore</span>' +
+                    '<span class="cocina__nombre">' + traducir(cocina) + '</span>' +
+                    '<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>' +
+                '</button>';
+    }
+
+    function pintarMasCocinas() {
+        var hasta = cocinasMostradas + cocinasPorVez;
+
+        if (hasta > todasLasCocinas.length) {
+            hasta = todasLasCocinas.length;
+        }
+
+        var botones = "";
+
+        for (var i = cocinasMostradas; i < hasta; i++) {
+            botones += crearBotonCocina(todasLasCocinas[i]);
+        }
+
+        $("#lista-cocinas").append(botones);
+        cocinasMostradas = hasta;
+
+        if (cocinasMostradas < todasLasCocinas.length) {
+            $("#mas-cocinas").show();
+        } else {
+            $("#mas-cocinas").hide();
+        }
+    }
+
     function cargarCocinas() {
+        $("#mas-cocinas").hide();
 
         fetch(api + "list.php?a=list")
 
@@ -596,38 +647,32 @@ $(document).ready(function () {
                     return;
                 }
 
-                var botones = "";
+                var cocinas = [];
 
                 for (var i = 0; i < datos.meals.length; i++) {
-                    var cocina = datos.meals[i].strArea;
 
-                    if (cocina === "Unknown") {
-                        continue;
+                    if (datos.meals[i].strArea !== "Unknown") {
+                        cocinas.push(datos.meals[i].strArea);
                     }
-
-                    botones +=
-                        '<button type="button" class="cocina" data-cocina="' + cocina + '"' +
-                            ' aria-controls="panel-cocina" aria-expanded="false">' +
-                            '<span class="material-symbols-rounded" aria-hidden="true">explore</span>' +
-                            '<span class="cocina__nombre">' + traducir(cocina) + '</span>' +
-                            '<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>' +
-                        '</button>';
                 }
 
-                $("#lista-cocinas").html(botones);
+                todasLasCocinas = desordenar(cocinas);
+
+                pintarMasCocinas();
             })
 
             .catch(function () {
                 $("#cargando-cocinas").hide();
                 $("#estado-cocinas").text("No se han podido cargar las cocinas del mundo.");
             });
-    }
 
- if ($("#explorar").length > 0) {
+        if ($("#explorar").length > 0) {
 
         cargarRecetaDestacada();
         cargarCategorias();
         cargarCocinas();
+
+        $("#mas-cocinas").on("click", pintarMasCocinas);
 
         $("#form-recetas").on("submit", function (evento) {
             var receta = $("#buscar-receta").val().trim();
@@ -642,7 +687,6 @@ $(document).ready(function () {
             }
         });
 
-        
         $("#buscar-receta").on("input", function () {
             $("#aviso-recetas").text("");
             $("#buscar-receta").removeAttr("aria-invalid");
@@ -650,6 +694,7 @@ $(document).ready(function () {
 
     }
 
+    }  
 
 /* ============ ANIMACIONES AOS ============ */
 
