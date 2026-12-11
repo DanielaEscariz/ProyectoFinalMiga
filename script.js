@@ -456,6 +456,33 @@ $(document).ready(function () {
         $("#cargar-mas").on("click", pintarMasIngredientes);
     }
 
+/* VICTORIA: INGREDIENTES  */
+
+ if ($("#explorar").length > 0) {
+
+        /* Validar el buscador de recetas (como el de Inicio) */
+        $("#form-recetas").on("submit", function (evento) {
+            var receta = $("#buscar-receta").val().trim();
+
+            if (receta.length < 2) {
+                evento.preventDefault();
+                $("#aviso-recetas").text("Escribe al menos 2 letras para buscar una receta.");
+                $("#buscar-receta").attr("aria-invalid", "true");
+                $("#buscar-receta").focus();
+            } else {
+                $("#buscar-receta").val(receta);
+            }
+        });
+
+        /* Al escribir, el aviso desaparece */
+        $("#buscar-receta").on("input", function () {
+            $("#aviso-recetas").text("");
+            $("#buscar-receta").removeAttr("aria-invalid");
+        });
+
+    }
+
+
 /* ============ ANIMACIONES AOS ============ */
 
 AOS.init({
