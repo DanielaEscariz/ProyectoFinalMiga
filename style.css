@@ -814,6 +814,48 @@
             transform: translateY(-4px);
         }
 
+        
+        /* Cocinas del mundo */
+
+        .grid-cocinas {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--espacio-m);
+        }
+
+        .cocina {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            min-height: 56px;
+            padding: 12px 16px;
+            background-color: var(--color-blanco);
+            border: 2px solid transparent;
+            border-radius: var(--radio-m);
+            font-weight: 600;
+            transition: border-color var(--transicion),
+                        background-color var(--transicion);
+        }
+
+        .cocina:hover {
+            border-color: var(--color-explorar);
+        }
+
+        .cocina .material-symbols-rounded {
+            color: var(--color-principal);
+        }
+
+        .cocina__nombre {
+            flex: 1;
+            text-align: center;
+        }
+
+        .cocina--activa {
+            background-color: var(--color-explorar);
+            border-color: var(--color-explorar);
+        } 
+
 /* ============ DANI: LISTADO ============ */
 
 
