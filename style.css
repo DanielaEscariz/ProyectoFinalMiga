@@ -808,7 +808,11 @@
 
         .tarjeta-categoria:hover .material-symbols-rounded {
             transform: translateX(4px);
-        }    
+        }  
+        
+        .tarjeta-categoria.aos-animate:hover {
+            transform: translateY(-4px);
+        }
 
 /* ============ DANI: LISTADO ============ */
 

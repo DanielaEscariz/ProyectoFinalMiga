@@ -504,7 +504,7 @@ $(document).ready(function () {
             .then(function (datos) {
                 $("#cargando-categorias").hide();
 
-                /* Esta respuesta trae la lista en "categories", no en "meals" */
+
                 if (!datos.categories) {
                     $("#estado-categorias").text("Ahora mismo no hay categorías disponibles.");
                     return;
@@ -519,6 +519,8 @@ $(document).ready(function () {
                      if (nombre === "Miscellaneous" || nombre === "Goat") {
                         continue;
                     }
+                    
+                    var retraso = (i % 4) * 100;
 
                     tarjetas +=
                         '<a class="tarjeta-categoria" href="listado.html?categoria=' + encodeURIComponent(nombre) + '">' +
@@ -532,6 +534,8 @@ $(document).ready(function () {
                 }
 
                 $("#lista-categorias").html(tarjetas);
+
+                AOS.refreshHard();
             })
 
             .catch(function () {
