@@ -289,6 +289,13 @@ $(document).ready(function () {
         "Tuna": "Atún",
         "Peas": "Guisantes",
         "Bay Leaf": "Laurel",
+        "Breakfast": "Desayuno",
+        "Dessert": "Postres",
+        "Seafood": "Pescado y marisco",
+        "Side": "Guarniciones",
+        "Starter": "Entrantes",
+        "Vegan": "Vegano",
+        "Vegetarian": "Vegetariano"
     };
 
     for (var clave in masTraducciones) {
@@ -486,9 +493,57 @@ $(document).ready(function () {
             });
     }
 
+    function cargarCategorias() {
+
+        fetch(api + "categories.php")
+
+            .then(function (respuesta) {
+                return respuesta.json();
+            })
+
+            .then(function (datos) {
+                $("#cargando-categorias").hide();
+
+                /* Esta respuesta trae la lista en "categories", no en "meals" */
+                if (!datos.categories) {
+                    $("#estado-categorias").text("Ahora mismo no hay categorías disponibles.");
+                    return;
+                }
+
+                var categorias = datos.categories;
+                var tarjetas = "";
+
+                for (var i = 0; i < categorias.length; i++) {
+                    var nombre = categorias[i].strCategory;
+
+                     if (nombre === "Miscellaneous" || nombre === "Goat") {
+                        continue;
+                    }
+
+                    tarjetas +=
+                        '<a class="tarjeta-categoria" href="listado.html?categoria=' + encodeURIComponent(nombre) + '">' +
+                            '<div class="tarjeta-categoria__imagen">' +
+                                '<img src="' + categorias[i].strCategoryThumb + '" alt="' + traducir(nombre) + '" loading="lazy">' +
+                            '</div>' +
+                            '<p class="tarjeta-categoria__nombre">' + traducir(nombre) +
+                                '<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>' +
+                            '</p>' +
+                        '</a>';
+                }
+
+                $("#lista-categorias").html(tarjetas);
+            })
+
+            .catch(function () {
+                $("#cargando-categorias").hide();
+                $("#estado-categorias").text("No se han podido cargar las categorías.");
+            });
+    }
+
  if ($("#explorar").length > 0) {
 
         cargarRecetaDestacada();
+        cargarCategorias();
 
         $("#form-recetas").on("submit", function (evento) {
             var receta = $("#buscar-receta").val().trim();
