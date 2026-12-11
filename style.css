@@ -721,6 +721,39 @@
         }
 /* ============ VICTORIA: EXPLORAR ============ */
 
+        #explorar .hero__imagen {
+            position: relative;
+        }
+
+        #explorar .hero__imagen a {
+            display: block;
+            height: 100%;
+        }
+
+        #explorar .hero__imagen img {
+            transition: transform 0.5s ease;
+        }
+
+        #explorar .hero__imagen a:hover img {
+            transform: scale(1.05);
+        }
+
+        .receta-destacada {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            padding: 12px 16px;
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: var(--radio-m);
+            font-size: 14px;
+        }
+
+        .receta-destacada strong {
+            display: block;
+            font-size: 16px;
+            color: var(--color-texto);
+        }
 
 /* ============ DANI: LISTADO ============ */
 

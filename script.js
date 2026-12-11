@@ -456,11 +456,40 @@ $(document).ready(function () {
         $("#cargar-mas").on("click", pintarMasIngredientes);
     }
 
-/* VICTORIA: INGREDIENTES  */
+/* VICTORIA: EXPLORAR  */
+
+ function cargarRecetaDestacada() {
+
+        fetch(api + "random.php")
+
+            .then(function (respuesta) {
+                return respuesta.json();
+            })
+
+            .then(function (datos) {
+                var receta = datos.meals[0];
+
+                $("#receta-destacada").html(
+                    '<a href="detalle.html?id=' + receta.idMeal + '" data-aos="fade">' +
+                        '<img src="' + receta.strMealThumb + '" alt="' + receta.strMeal + '">' +
+                    '</a>' +
+                    '<p class="receta-destacada">Hoy te proponemos <strong>' + receta.strMeal + '</strong></p>'
+                );
+
+                /* AOS tiene que buscar la foto nueva para animarla */
+                AOS.refreshHard();
+            })
+
+            .catch(function () {
+                /* Si falla se queda el fondo neutro: la foto no es imprescindible */
+                console.log("No se ha podido cargar la receta destacada.");
+            });
+    }
 
  if ($("#explorar").length > 0) {
 
-        /* Validar el buscador de recetas (como el de Inicio) */
+        cargarRecetaDestacada();
+
         $("#form-recetas").on("submit", function (evento) {
             var receta = $("#buscar-receta").val().trim();
 
@@ -474,7 +503,7 @@ $(document).ready(function () {
             }
         });
 
-        /* Al escribir, el aviso desaparece */
+        
         $("#buscar-receta").on("input", function () {
             $("#aviso-recetas").text("");
             $("#buscar-receta").removeAttr("aria-invalid");
