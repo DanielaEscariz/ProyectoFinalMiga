@@ -548,6 +548,7 @@ $(document).ready(function () {
 
                 var categorias = datos.categories;
                 var tarjetas = "";
+                var pintadas = 0;
 
                 for (var i = 0; i < categorias.length; i++) {
                     var nombre = categorias[i].strCategory;
@@ -556,10 +557,12 @@ $(document).ready(function () {
                         continue;
                     }
                     
-                    var retraso = (i % 4) * 100;
+                    var retraso = (pintadas % 4) * 100;
+                    pintadas++;
 
                     tarjetas +=
-                        '<a class="tarjeta-categoria" href="listado.html?categoria=' + encodeURIComponent(nombre) + '">' +
+                        '<a class="tarjeta-categoria" href="listado.html?categoria=' + encodeURIComponent(nombre) + '"' +
+                            ' data-aos="fade-up" data-aos-delay="' + retraso + '">' +
                             '<div class="tarjeta-categoria__imagen">' +
                                 '<img src="' + categorias[i].strCategoryThumb + '" alt="' + traducir(nombre) + '" loading="lazy">' +
                             '</div>' +
@@ -665,6 +668,7 @@ $(document).ready(function () {
                 $("#cargando-cocinas").hide();
                 $("#estado-cocinas").text("No se han podido cargar las cocinas del mundo.");
             });
+        }
 
         if ($("#explorar").length > 0) {
 
@@ -677,22 +681,22 @@ $(document).ready(function () {
         $("#form-recetas").on("submit", function (evento) {
             var receta = $("#buscar-receta").val().trim();
 
-            if (receta.length < 2) {
-                evento.preventDefault();
-                $("#aviso-recetas").text("Escribe al menos 2 letras para buscar una receta.");
-                $("#buscar-receta").attr("aria-invalid", "true");
-                $("#buscar-receta").focus();
-            } else {
-                $("#buscar-receta").val(receta);
-            }
         });
+
+        if (receta.length < 2) {
+            evento.preventDefault();
+            $("#aviso-recetas").text("Escribe al menos 2 letras para buscar una receta.");
+            $("#buscar-receta").attr("aria-invalid", "true");
+            $("#buscar-receta").focus();
+        } else {
+            $("#buscar-receta").val(receta);
+        }
 
         $("#buscar-receta").on("input", function () {
             $("#aviso-recetas").text("");
             $("#buscar-receta").removeAttr("aria-invalid");
         });
-
-    }
+    
 
     }  
 
