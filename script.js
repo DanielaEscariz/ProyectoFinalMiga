@@ -295,7 +295,43 @@ $(document).ready(function () {
         "Side": "Guarniciones",
         "Starter": "Entrantes",
         "Vegan": "Vegano",
-        "Vegetarian": "Vegetariano"
+        "Vegetarian": "Vegetariano",
+        "American": "Americana",
+        "British": "Británica",
+        "Canadian": "Canadiense",
+        "Chinese": "China",
+        "Croatian": "Croata",
+        "Dutch": "Holandesa",
+        "Egyptian": "Egipcia",
+        "Filipino": "Filipina",
+        "French": "Francesa",
+        "Greek": "Griega",
+        "Indian": "India",
+        "Irish": "Irlandesa",
+        "Italian": "Italiana",
+        "Jamaican": "Jamaicana",
+        "Japanese": "Japonesa",
+        "Kenyan": "Keniana",
+        "Malaysian": "Malasia",
+        "Mexican": "Mexicana",
+        "Moroccan": "Marroquí",
+        "Polish": "Polaca",
+        "Portuguese": "Portuguesa",
+        "Russian": "Rusa",
+        "Spanish": "Española",
+        "Thai": "Tailandesa",
+        "Tunisian": "Tunecina",
+        "Turkish": "Turca",
+        "Ukrainian": "Ucraniana",
+        "Uruguayan": "Uruguaya",
+        "Vietnamese": "Vietnamita",
+        "Argentinian": "Argentina",
+        "Australian": "Australiana",
+        "Norwegian": "Noruega",
+        "Syrian": "Siria",
+        "Saudi Arabian": "Saudí",
+        "Slovakian": "Eslovaca",
+        "Venezulan": "Venezolana",
     };
 
     for (var clave in masTraducciones) {
@@ -544,10 +580,54 @@ $(document).ready(function () {
             });
     }
 
+    function cargarCocinas() {
+
+        fetch(api + "list.php?a=list")
+
+            .then(function (respuesta) {
+                return respuesta.json();
+            })
+
+            .then(function (datos) {
+                $("#cargando-cocinas").hide();
+
+                if (!datos.meals) {
+                    $("#estado-cocinas").text("Ahora mismo no hay cocinas disponibles.");
+                    return;
+                }
+
+                var botones = "";
+
+                for (var i = 0; i < datos.meals.length; i++) {
+                    var cocina = datos.meals[i].strArea;
+
+                    if (cocina === "Unknown") {
+                        continue;
+                    }
+
+                    botones +=
+                        '<button type="button" class="cocina" data-cocina="' + cocina + '"' +
+                            ' aria-controls="panel-cocina" aria-expanded="false">' +
+                            '<span class="material-symbols-rounded" aria-hidden="true">explore</span>' +
+                            '<span class="cocina__nombre">' + traducir(cocina) + '</span>' +
+                            '<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>' +
+                        '</button>';
+                }
+
+                $("#lista-cocinas").html(botones);
+            })
+
+            .catch(function () {
+                $("#cargando-cocinas").hide();
+                $("#estado-cocinas").text("No se han podido cargar las cocinas del mundo.");
+            });
+    }
+
  if ($("#explorar").length > 0) {
 
         cargarRecetaDestacada();
         cargarCategorias();
+        cargarCocinas();
 
         $("#form-recetas").on("submit", function (evento) {
             var receta = $("#buscar-receta").val().trim();
