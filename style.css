@@ -920,6 +920,68 @@
             margin-top: var(--espacio-l);
         }
 
+            /* Cocineros destacados */
+        .grid-cocineros {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--separacion-grid);
+        }
+
+        .cocinero {
+            display: flex;
+            align-items: center;
+            gap: var(--espacio-m);
+            width: 100%;
+            padding: var(--espacio-m);
+            background-color: var(--color-blanco);
+            border: 2px solid transparent;
+            border-radius: var(--radio-l);
+            text-align: left;
+            transition: border-color var(--transicion),
+                        background-color var(--transicion);
+        }
+
+        .cocinero:hover {
+            border-color: var(--color-explorar);
+        }
+
+        /* El cocinero elegido se queda marcado */
+        .cocinero--activo {
+            background-color: var(--color-explorar);
+            border-color: var(--color-explorar);
+        }
+
+        .cocinero__foto {
+            width: 80px;
+            height: 80px;
+            flex-shrink: 0;
+            border-radius: var(--radio-circular);
+            object-fit: cover;
+            background-color: var(--color-neutro);
+        }
+
+        /* Nombre e información, uno debajo del otro */
+        .cocinero__datos {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cocinero__nombre {
+            font-size: var(--tamano-h3);
+            font-weight: 600;
+        }
+
+        .cocinero__info {
+            color: var(--color-secundario);
+        }
+
+        .cocinero .material-symbols-rounded {
+            color: var(--color-principal);
+        }
+
 /* ============ DANI: LISTADO ============ */
 
 
