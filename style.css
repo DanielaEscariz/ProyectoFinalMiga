@@ -856,6 +856,70 @@
             border-color: var(--color-explorar);
         } 
 
+            
+        .panel-cocina {
+            display: none;
+            margin-top: var(--espacio-l);
+            padding: var(--espacio-l);
+            background-color: var(--color-blanco);
+            border-radius: var(--radio-l);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .panel-cocina__cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--espacio-m);
+        }
+
+        .panel-cocina__cerrar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radio-circular);
+            background-color: var(--color-fondo);
+            transition: background-color var(--transicion);
+        }
+
+        .panel-cocina__cerrar:hover {
+            background-color: var(--color-explorar);
+        }
+
+        .grid-mini-recetas {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: var(--espacio-m);
+        }
+
+        .mini-receta img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: var(--radio-m);
+            background-color: var(--color-neutro);
+            transition: transform var(--transicion);
+        }
+
+        .mini-receta:hover img {
+            transform: scale(1.03);
+        }
+
+        .mini-receta__nombre {
+            margin-top: var(--espacio-s);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-texto);
+        }
+
+        .panel-cocina__pie {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: var(--espacio-l);
+        }
+
 /* ============ DANI: LISTADO ============ */
 
 
