@@ -762,11 +762,76 @@ $(document).ready(function () {
         $("#panel-cocina").stop().slideUp(300);
     }
 
+        
+    var cocinaPorPais = {
+        "AU": "Australian",
+        "CA": "Canadian",
+        "ES": "Spanish",
+        "FR": "French",
+        "GB": "British",
+        "IE": "Irish",
+        "IN": "Indian",
+        "MX": "Mexican",
+        "NL": "Dutch",
+        "TR": "Turkish",
+        "UA": "Ukrainian",
+        "US": "American"
+    };
+
+
+    function cargarCocineros() {
+
+        fetch("https://randomuser.me/api/?results=2&inc=name,dob,picture,nat&nat=au,ca,es,fr,gb,ie,in,mx,nl,tr,ua,us")
+
+            .then(function (respuesta) {
+                return respuesta.json();
+            })
+
+            .then(function (datos) {
+                $("#cargando-cocineros").hide();
+
+                if (!datos.results || datos.results.length === 0) {
+                    $("#estado-cocineros").text("Ahora mismo no hay cocineros disponibles.");
+                    return;
+                }
+
+                var tarjetas = "";
+
+                for (var i = 0; i < datos.results.length; i++) {
+                    var cocinero = datos.results[i];
+                    var nombre = cocinero.name.first + " " + cocinero.name.last;
+                    var cocina = cocinaPorPais[cocinero.nat];
+
+                    tarjetas +=
+                        '<button type="button" class="cocinero" data-nombre="' + nombre + '" data-cocina="' + cocina + '"' +
+                            ' aria-controls="panel-cocinero" aria-expanded="false"' +
+                            ' data-aos="fade-up" data-aos-delay="' + (i * 100) + '">' +
+                            '<img class="cocinero__foto" src="' + cocinero.picture.large + '" alt="' + nombre + '">' +
+                            '<span class="cocinero__datos">' +
+                                '<span class="cocinero__nombre">' + nombre + '</span>' +
+                                '<span class="cocinero__info">' + cocinero.dob.age + ' años | Cocina ' + traducir(cocina).toLowerCase() + '</span>' +
+                            '</span>' +
+                            '<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>' +
+                        '</button>';
+                }
+
+                $("#lista-cocineros").html(tarjetas);
+
+                AOS.refreshHard();
+            })
+
+            .catch(function () {
+                $("#cargando-cocineros").hide();
+                $("#estado-cocineros").text("No se han podido cargar los cocineros.");
+            });
+    }
+
         if ($("#explorar").length > 0) {
 
         cargarRecetaDestacada();
         cargarCategorias();
         cargarCocinas();
+        cargarCocineros();
 
         $("#mas-cocinas").on("click", pintarMasCocinas);
 
