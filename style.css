@@ -1018,6 +1018,16 @@
         padding-bottom: 48px;
     }
 
+    /* INGREDIENTES Y EXPLORAR */
+
+        .grid-categorias {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .grid-mini-recetas {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
 
     /* INICIO: DANI */
         /* Cabecera y menú */
@@ -1120,7 +1130,38 @@
         padding-bottom: 32px;
     }
 
+/* INGREDIENTES Y EXPLORAR */
 
+        .grid-categorias,
+
+        .grid-cocinas,
+
+        .grid-mini-recetas {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid-cocineros,
+        .grid-recetas-cocinero {
+            grid-template-columns: 1fr;
+        }
+
+        .cocinero__foto {
+            width: 64px;
+            height: 64px;
+        }
+
+        .cocina {
+            gap: 8px;
+            padding: 12px;
+        }
+
+        .panel-cocina {
+            padding: var(--espacio-m);
+        }
+
+        .cargar-mas .boton {
+            width: 100%;
+        }
 
     /* INICIO: DANI */
         .footer__menu {
