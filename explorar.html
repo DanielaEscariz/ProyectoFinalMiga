@@ -162,19 +162,59 @@
 
             <div class="grid-cocinas" id="lista-cocinas"></div>
 
+            <div class="cargar-mas">
+    
+                <button type="button" class="boton boton--explorar" id="mas-cocinas">
+    
+                       Ver más cocinas
+    
+                    <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+    
+                </button>
+    
+            </div>
+
+            <div class="panel-cocina" id="panel-cocina">
+
+                <div class="panel-cocina__cabecera">
+
+                    <h3 id="titulo-cocina">Recetas</h3>
+
+                    <button type="button" class="panel-cocina__cerrar" id="cerrar-panel" aria-label="Cerrar">
+
+                        <span class="material-symbols-rounded" aria-hidden="true">close</span>
+
+                    </button>
+
+                </div>
+
+                <div class="cargando" id="cargando-panel" role="status">
+
+                    <span class="spinner" aria-hidden="true"></span>
+                    <p>Preparando recetas...</p>
+
+                </div>
+
+                <p class="estado" id="estado-recetas" role="status"></p>
+
+                <div class="grid-mini-recetas" id="recetas-cocina"></div>
+
+                <div class="panel-cocina__pie">
+
+                    <a href="listado.html" class="boton boton--explorar" id="ver-todas">
+
+                        <span id="texto-ver-todas">Ver todas las recetas</span>
+
+                        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+            
         </section>
 
-        <div class="cargar-mas">
-
-            <button type="button" class="boton boton--explorar" id="mas-cocinas">
-
-                   Ver más cocinas
-
-                <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
-
-            </button>
-
-        </div>
 
     </main>
 
