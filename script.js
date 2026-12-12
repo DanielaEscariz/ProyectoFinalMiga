@@ -826,11 +826,9 @@ $(document).ready(function () {
             });
     }
 
-        /* Al pulsar un cocinero: se marca, se abre el panel y se piden sus recetas */
     function elegirCocinero() {
         var boton = $(this);
 
-        /* Si ya estaba abierto, lo cerramos */
         if (boton.hasClass("cocinero--activo")) {
             cerrarPanelCocinero();
             return;

@@ -110,7 +110,62 @@
 
         </section>
 
-         <section class="seccion" id="seccion-categorias">
+
+        <section class="seccion" id="seccion-cocineros">
+
+            <div class="seccion__cabecera" data-aos="fade-up">
+
+                <div class="seccion__texto">
+
+                    <h2>Cocineros destacados</h2>
+
+                    <p>Conoce a cocineros de todo el mundo y sus recetas favoritas.</p>
+
+                </div>
+
+            </div>
+
+            <div class="cargando" id="cargando-cocineros" role="status">
+
+                <span class="spinner" aria-hidden="true"></span>
+                <p>Buscando cocineros...</p>
+
+            </div>
+
+            <p class="estado" id="estado-cocineros" role="status"></p>
+
+            <div class="grid-cocineros" id="lista-cocineros"></div>
+
+             <div class="panel-cocina" id="panel-cocinero">
+
+                <div class="panel-cocina__cabecera">
+
+                    <h3 id="titulo-cocinero">Recetas</h3>
+
+                    <button type="button" class="panel-cocina__cerrar" id="cerrar-cocinero" aria-label="Cerrar">
+
+                        <span class="material-symbols-rounded" aria-hidden="true">close</span>
+
+                    </button>
+
+                </div>
+
+                <div class="cargando" id="cargando-recetas-cocinero" role="status">
+
+                    <span class="spinner" aria-hidden="true"></span>
+                    <p>Preparando sus recetas...</p>
+
+                </div>
+
+                <p class="estado" id="estado-recetas-cocinero" role="status"></p>
+
+                <div class="grid-recetas-cocinero" id="recetas-cocinero"></div>
+
+            </div>
+
+            </section>
+
+        <section class="seccion" id="seccion-categorias">
 
             <div class="seccion__cabecera" data-aos="fade-up">
 
@@ -137,7 +192,7 @@
 
         </section>
 
-        <section class="seccion" id="seccion-cocinas">
+                <section class="seccion" id="seccion-cocinas">
 
             <div class="seccion__cabecera" data-aos="fade-up">
 
@@ -214,62 +269,6 @@
             </div>
 
         </section>
-
-        <section class="seccion" id="seccion-cocineros">
-
-            <div class="seccion__cabecera" data-aos="fade-up">
-
-                <div class="seccion__texto">
-
-                    <h2>Cocineros destacados</h2>
-
-                    <p>Conoce a cocineros de todo el mundo y sus recetas favoritas.</p>
-
-                </div>
-
-            </div>
-
-            <div class="cargando" id="cargando-cocineros" role="status">
-
-                <span class="spinner" aria-hidden="true"></span>
-                <p>Buscando cocineros...</p>
-
-            </div>
-
-            <p class="estado" id="estado-cocineros" role="status"></p>
-
-            <div class="grid-cocineros" id="lista-cocineros"></div>
-
-             <div class="panel-cocina" id="panel-cocinero">
-
-                <div class="panel-cocina__cabecera">
-
-                    <h3 id="titulo-cocinero">Recetas</h3>
-
-                    <button type="button" class="panel-cocina__cerrar" id="cerrar-cocinero" aria-label="Cerrar">
-
-                        <span class="material-symbols-rounded" aria-hidden="true">close</span>
-
-                    </button>
-
-                </div>
-
-                <div class="cargando" id="cargando-recetas-cocinero" role="status">
-
-                    <span class="spinner" aria-hidden="true"></span>
-                    <p>Preparando sus recetas...</p>
-
-                </div>
-
-                <p class="estado" id="estado-recetas-cocinero" role="status"></p>
-
-                <div class="grid-recetas-cocinero" id="recetas-cocinero"></div>
-
-            </div>
-
-            </section>
-
-
 
     </main>
 
