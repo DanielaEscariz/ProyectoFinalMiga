@@ -583,6 +583,16 @@ $(document).ready(function () {
             });
     }
 
+
+    var cocinasConRecetas = [
+        "Algerian", "American", "Australian", "British", "Canadian",
+        "Chinese", "Croatian", "Dutch", "Egyptian", "Filipino",
+        "French", "Greek", "Indian", "Irish", "Italian",
+        "Jamaican", "Japanese", "Kenyan", "Malaysian", "Mexican",
+        "Moroccan", "Polish", "Portuguese", "Russian", "Saudi Arabian",
+        "Spanish", "Syrian", "Thai", "Tunisian", "Turkish",
+        "Ukrainian", "Uruguayan", "Vietnamese"
+    ];
     var todasLasCocinas = [];   
     var cocinasMostradas = 0;   
     var cocinasPorVez = 6;   
@@ -654,8 +664,10 @@ $(document).ready(function () {
 
                 for (var i = 0; i < datos.meals.length; i++) {
 
-                    if (datos.meals[i].strArea !== "Unknown") {
-                        cocinas.push(datos.meals[i].strArea);
+                    var cocina = datos.meals[i].strArea;
+
+                    if (cocinasConRecetas.indexOf(cocina) !== -1) {
+                        cocinas.push(cocina);
                     }
                 }
 
@@ -773,7 +785,7 @@ $(document).ready(function () {
             } else {
                 $("#buscar-receta").val(receta);
             }
-            
+
         });
 
 
