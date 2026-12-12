@@ -826,12 +826,94 @@ $(document).ready(function () {
             });
     }
 
+        /* Al pulsar un cocinero: se marca, se abre el panel y se piden sus recetas */
+    function elegirCocinero() {
+        var boton = $(this);
+
+        /* Si ya estaba abierto, lo cerramos */
+        if (boton.hasClass("cocinero--activo")) {
+            cerrarPanelCocinero();
+            return;
+        }
+
+        $(".cocinero").removeClass("cocinero--activo").attr("aria-expanded", "false");
+        boton.addClass("cocinero--activo").attr("aria-expanded", "true");
+
+        $("#titulo-cocinero").text("Las recetas de " + boton.attr("data-nombre"));
+
+        $("#recetas-cocinero").empty();
+        $("#estado-recetas-cocinero").text("");
+        $("#cargando-recetas-cocinero").show();
+
+        $("#panel-cocinero").stop().slideDown(300);
+
+        cargarRecetasDeCocinero(boton.attr("data-cocina"), boton.attr("data-nombre"));
+    }
+
+
+    function cargarRecetasDeCocinero(cocina, nombre) {
+
+        fetch(api + "filter.php?a=" + encodeURIComponent(cocina))
+
+            .then(function (respuesta) {
+                return respuesta.json();
+            })
+
+            .then(function (datos) {
+
+                if ($(".cocinero--activo").attr("data-nombre") !== nombre) {
+                    return;
+                }
+
+                $("#cargando-recetas-cocinero").hide();
+
+                if (!datos.meals) {
+                    $("#estado-recetas-cocinero").text("Este cocinero todavía no ha compartido recetas.");
+                    return;
+                }
+
+                var recetas = datos.meals;
+
+                var cuantas = 3;
+
+                if (recetas.length < cuantas) {
+                    cuantas = recetas.length;
+                }
+
+                var tarjetas = "";
+
+                for (var i = 0; i < cuantas; i++) {
+                    tarjetas +=
+                        '<a class="mini-receta" href="detalle.html?id=' + recetas[i].idMeal + '">' +
+                            '<img src="' + recetas[i].strMealThumb + '/medium" alt="' + recetas[i].strMeal + '" loading="lazy">' +
+                            '<p class="mini-receta__nombre">' + recetas[i].strMeal + '</p>' +
+                        '</a>';
+                }
+
+                $("#recetas-cocinero").html(tarjetas);
+            })
+
+            .catch(function () {
+                $("#cargando-recetas-cocinero").hide();
+                $("#estado-recetas-cocinero").text("No se han podido cargar sus recetas.");
+            });
+    }
+
+    function cerrarPanelCocinero() {
+        $(".cocinero").removeClass("cocinero--activo").attr("aria-expanded", "false");
+        $("#panel-cocinero").stop().slideUp(300);
+    }
+
         if ($("#explorar").length > 0) {
 
         cargarRecetaDestacada();
         cargarCategorias();
         cargarCocinas();
+
+        $("#cerrar-cocinero").on("click", cerrarPanelCocinero);
         cargarCocineros();
+
+        $("#lista-cocineros").on("click", ".cocinero", elegirCocinero);
 
         $("#mas-cocinas").on("click", pintarMasCocinas);
 

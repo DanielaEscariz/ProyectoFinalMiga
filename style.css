@@ -982,6 +982,16 @@
             color: var(--color-principal);
         }
 
+       .grid-recetas-cocinero {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--separacion-grid);
+        }
+
+        #recetas-cocinero .mini-receta img {
+            aspect-ratio: 4 / 3;
+        } 
+
 /* ============ DANI: LISTADO ============ */
 
 

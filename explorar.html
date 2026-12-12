@@ -240,7 +240,35 @@
 
             <div class="grid-cocineros" id="lista-cocineros"></div>
 
-        </section>
+             <div class="panel-cocina" id="panel-cocinero">
+
+                <div class="panel-cocina__cabecera">
+
+                    <h3 id="titulo-cocinero">Recetas</h3>
+
+                    <button type="button" class="panel-cocina__cerrar" id="cerrar-cocinero" aria-label="Cerrar">
+
+                        <span class="material-symbols-rounded" aria-hidden="true">close</span>
+
+                    </button>
+
+                </div>
+
+                <div class="cargando" id="cargando-recetas-cocinero" role="status">
+
+                    <span class="spinner" aria-hidden="true"></span>
+                    <p>Preparando sus recetas...</p>
+
+                </div>
+
+                <p class="estado" id="estado-recetas-cocinero" role="status"></p>
+
+                <div class="grid-recetas-cocinero" id="recetas-cocinero"></div>
+
+            </div>
+
+            </section>
+
 
 
     </main>
