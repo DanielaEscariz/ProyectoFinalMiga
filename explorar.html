@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>miga. | Explorar</title>
-    <meta name="description" content="Explora recetas por categoría y por cocinas del mundo.">
+    <title>miga. | Explore</title>
+    <meta name="description" content="Explore recipes by category, world cuisine and featured chefs.">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,22 +50,22 @@
 
             <a href="index.html" class="menu__enlace">
                 <span class="material-symbols-rounded" aria-hidden="true">home</span>
-                Inicio
+                Home
             </a>
 
             <a href="ingredientes.html" class="menu__enlace">
                 <span class="material-symbols-rounded" aria-hidden="true">nutrition</span>
-                Ingredientes
+                Ingredients
             </a>
 
             <a href="explorar.html" class="menu__enlace activo" aria-current="page">
                 <span class="material-symbols-rounded" aria-hidden="true">explore</span>
-                Explorar
+                Explore
             </a>
 
             <a href="detalle.html?aleatorio=true" class="menu__enlace">
                 <span class="material-symbols-rounded" aria-hidden="true">shuffle</span>
-                Sorpréndeme
+                Surprise Me
             </a>
 
         </nav>
@@ -78,11 +78,11 @@
 
             <div class="hero__contenido">
 
-             <p class="etiqueta">DESCUBRE ALGO NUEVO</p>
+             <p class="etiqueta">DISCOVER SOMETHING NEW</p>
 
-                <h1>Un mundo de sabores.</h1>
+                <h1>A world full of flavours.</h1>
 
-             <p class="hero__texto">Encuentra tu próxima receta favorita, a tu manera.</p>
+             <p class="hero__texto">Find your next favorite recipe, your way.</p>
 
                 <!-- Buscador de recetas - lleva al listado de Dani -->
 
@@ -92,9 +92,9 @@
                  <span class="material-symbols-rounded"
                     aria-hidden="true">search</span>
 
-                 <input type="search" id="buscar-receta" name="busqueda" placeholder="Buscar una receta" aria-label="Buscar receta" aria-describedby="aviso-recetas">
+                 <input type="search" id="buscar-receta" name="busqueda" placeholder="Search for a recipe" aria-label="Search recipes" aria-describedby="aviso-recetas">
 
-                 <button type="submit" class="buscador__boton" aria-label="Buscar">
+                 <button type="submit" class="buscador__boton" aria-label="Search">
 
                        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
 
@@ -117,9 +117,9 @@
 
                 <div class="seccion__texto">
 
-                    <h2>Cocineros destacados</h2>
+                    <h2>Featured chefs</h2>
 
-                    <p>Conoce a cocineros de todo el mundo y sus recetas favoritas.</p>
+                    <p>Meet chefs from around the world and their favorite recipes.</p>
 
                 </div>
 
@@ -128,7 +128,7 @@
             <div class="cargando" id="cargando-cocineros" role="status">
 
                 <span class="spinner" aria-hidden="true"></span>
-                <p>Buscando cocineros...</p>
+                <p>Finding chefs...</p>
 
             </div>
 
@@ -140,7 +140,7 @@
 
                 <div class="panel-cocina__cabecera">
 
-                    <h3 id="titulo-cocinero">Recetas</h3>
+                    <h3 id="titulo-cocinero">Recipes</h3>
 
                     <button type="button" class="panel-cocina__cerrar" id="cerrar-cocinero" aria-label="Cerrar">
 
@@ -153,7 +153,7 @@
                 <div class="cargando" id="cargando-recetas-cocinero" role="status">
 
                     <span class="spinner" aria-hidden="true"></span>
-                    <p>Preparando sus recetas...</p>
+                    <p>Preparing their recipes...</p>
 
                 </div>
 
@@ -171,9 +171,9 @@
 
                 <div class="seccion__texto">
 
-                    <h2>¿Qué te apetece?</h2>
+                    <h2>What are you in the mood for?</h2>
 
-                    <p>Explora por categoría.</p>
+                    <p>Explore by category.</p>
 
                 </div>
 
@@ -182,7 +182,7 @@
             <div class="cargando" id="cargando-categorias" role="status">
 
                 <span class="spinner" aria-hidden="true"></span>
-                <p>Cargando categorías...</p>
+                <p>Loading categories...</p>
 
             </div>
 
@@ -198,9 +198,9 @@
 
                 <div class="seccion__texto">
 
-                    <h2>Viaja sin salir de la cocina</h2>
+                    <h2>Travel without leaving your kitchen</h2>
 
-                    <p>Descubre recetas de diferentes cocinas del mundo.</p>
+                    <p>Discover recipes from cuisines around the world.</p>
 
                 </div>
 
@@ -209,7 +209,7 @@
             <div class="cargando" id="cargando-cocinas" role="status">
 
                 <span class="spinner" aria-hidden="true"></span>
-                <p>Cargando cocinas...</p>
+                <p>Loading cuisines...</p>
 
             </div>
 
@@ -221,7 +221,7 @@
     
                 <button type="button" class="boton boton--explorar" id="mas-cocinas">
     
-                       Ver más cocinas
+                       See more cuisines
     
                     <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
     
@@ -233,9 +233,9 @@
 
                 <div class="panel-cocina__cabecera">
 
-                    <h3 id="titulo-cocina">Recetas</h3>
+                    <h3 id="titulo-cocina">Recipes</h3>
 
-                    <button type="button" class="panel-cocina__cerrar" id="cerrar-panel" aria-label="Cerrar">
+                    <button type="button" class="panel-cocina__cerrar" id="cerrar-panel" aria-label="Close">
 
                         <span class="material-symbols-rounded" aria-hidden="true">close</span>
 
@@ -246,7 +246,7 @@
                 <div class="cargando" id="cargando-panel" role="status">
 
                     <span class="spinner" aria-hidden="true"></span>
-                    <p>Preparando recetas...</p>
+                    <p>Preparing recipes...</p>
 
                 </div>
 
@@ -258,7 +258,7 @@
 
                     <a href="listado.html" class="boton boton--explorar" id="ver-todas">
 
-                        <span id="texto-ver-todas">Ver todas las recetas</span>
+                        <span id="texto-ver-todas">See all recipes</span>
 
                         <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
 
