@@ -281,7 +281,7 @@ $(document).ready(function () {
 
         AOS.refreshHard();
 
-        $("#contador-ingredientes").text(mostrados + " de " + ingredientesFiltrados.length + " ingredientes");
+        $("#contador-ingredientes").text(mostrados + " of " + ingredientesFiltrados.length + " ingredients");
 
         /* El botón solo se ve si quedan ingredientes */
         if (mostrados < ingredientesFiltrados.length) {
@@ -323,7 +323,7 @@ $(document).ready(function () {
             $("#lista-ingredientes").empty();
             $("#cargar-mas").hide();
             $("#contador-ingredientes").text("");
-            $("#estado-despensa").text("No hay ingredientes que coincidan con «" + texto + "». Prueba en español o en inglés: «pollo», «chicken»...");
+            $("#estado-despensa").text("No ingredients match \"" + texto + "\". Try another word, like \"chicken\" or \"rice\".");
             return;
         }
 
@@ -343,7 +343,7 @@ $(document).ready(function () {
                 $("#cargando-despensa").hide();
 
                 if (!datos.meals) {
-                    $("#estado-despensa").text("Ahora mismo no hay ingredientes disponibles.");
+                    $("#estado-despensa").text("There are no ingredients available right now.");
                     return;
                 }
                 
@@ -361,7 +361,7 @@ $(document).ready(function () {
 
             .catch(function () {
                 $("#cargando-despensa").hide();
-                $("#estado-despensa").text("No se han podido cargar los ingredientes. Revisa tu conexión y recarga la página.");
+                $("#estado-despensa").text("We couldn't load the ingredients. Check your connection and reload the page.");
             });
     }
 
@@ -398,7 +398,7 @@ $(document).ready(function () {
                     '<a href="detalle.html?id=' + receta.idMeal + '" data-aos="fade">' +
                         '<img src="' + receta.strMealThumb + '" alt="' + receta.strMeal + '">' +
                     '</a>' +
-                    '<p class="receta-destacada">Hoy te proponemos <strong>' + receta.strMeal + '</strong></p>'
+                    '<p class="receta-destacada"> Today we suggest <strong>' + receta.strMeal + '</strong></p>'
                 );
 
                 /* AOS tiene que buscar la foto nueva para animarla */
@@ -424,7 +424,7 @@ $(document).ready(function () {
 
 
                 if (!datos.categories) {
-                    $("#estado-categorias").text("Ahora mismo no hay categorías disponibles.");
+                    $("#estado-categorias").text("There are no categories available right now.");
                     return;
                 }
 
@@ -461,7 +461,7 @@ $(document).ready(function () {
 
             .catch(function () {
                 $("#cargando-categorias").hide();
-                $("#estado-categorias").text("No se han podido cargar las categorías.");
+                $("#estado-categorias").text("We couldn't load the categories.");
             });
     }
 
@@ -538,7 +538,7 @@ $(document).ready(function () {
                 $("#cargando-cocinas").hide();
 
                 if (!datos.meals) {
-                    $("#estado-cocinas").text("Ahora mismo no hay cocinas disponibles.");
+                    $("#estado-cocinas").text("There are no cuisines available right now.");
                     return;
                 }
 
@@ -560,7 +560,7 @@ $(document).ready(function () {
 
             .catch(function () {
                 $("#cargando-cocinas").hide();
-                $("#estado-cocinas").text("No se han podido cargar las cocinas del mundo.");
+                $("#estado-cocinas").text("We couldn't load the world cuisines.");
             });
         }
 
@@ -606,7 +606,7 @@ $(document).ready(function () {
                 $("#cargando-panel").hide();
 
                 if (!datos.meals) {
-                    $("#estado-recetas").text("Todavía no hay recetas de esta cocina.");
+                    $("#estado-recetas").text("There are no recipes from this cuisine yet.");
                     return;
                 }
 
@@ -629,13 +629,13 @@ $(document).ready(function () {
 
                 $("#recetas-cocina").html(tarjetas);
 
-                $("#texto-ver-todas").text("Ver las " + recetas.length + " recetas");
+                $("#texto-ver-todas").text("See all " + recetas.length + " recipes");
                 $("#ver-todas").show();
             })
 
             .catch(function () {
                 $("#cargando-panel").hide();
-                $("#estado-recetas").text("No se han podido cargar las recetas de esta cocina.");
+                $("#estado-recetas").text("We couldn't load the recipes for this cuisine.");
             });
     }
 
@@ -673,7 +673,7 @@ $(document).ready(function () {
                 $("#cargando-cocineros").hide();
 
                 if (!datos.results || datos.results.length === 0) {
-                    $("#estado-cocineros").text("Ahora mismo no hay cocineros disponibles.");
+                    $("#estado-cocineros").text("There are no chefs available right now.");
                     return;
                 }
 
@@ -704,7 +704,7 @@ $(document).ready(function () {
 
             .catch(function () {
                 $("#cargando-cocineros").hide();
-                $("#estado-cocineros").text("No se han podido cargar los cocineros.");
+                $("#estado-cocineros").text("We couldn't load the chefs.");
             });
     }
 
@@ -719,7 +719,7 @@ $(document).ready(function () {
         $(".cocinero").removeClass("cocinero--activo").attr("aria-expanded", "false");
         boton.addClass("cocinero--activo").attr("aria-expanded", "true");
 
-        $("#titulo-cocinero").text("Las recetas de " + boton.attr("data-nombre"));
+        $("#titulo-cocinero").text("Recipes by " + boton.attr("data-nombre"));
 
         $("#recetas-cocinero").empty();
         $("#estado-recetas-cocinero").text("");
@@ -748,7 +748,7 @@ $(document).ready(function () {
                 $("#cargando-recetas-cocinero").hide();
 
                 if (!datos.meals) {
-                    $("#estado-recetas-cocinero").text("Este cocinero todavía no ha compartido recetas.");
+                    $("#estado-recetas-cocinero").text("This chef hasn't shared any recipes yet.");
                     return;
                 }
 
@@ -775,7 +775,7 @@ $(document).ready(function () {
 
             .catch(function () {
                 $("#cargando-recetas-cocinero").hide();
-                $("#estado-recetas-cocinero").text("No se han podido cargar sus recetas.");
+                $("#estado-recetas-cocinero").text("We couldn't load their recipes.");
             });
     }
 
@@ -806,7 +806,7 @@ $(document).ready(function () {
 
             if (receta.length < 2) {
                 evento.preventDefault();
-                $("#aviso-recetas").text("Escribe al menos 2 letras para buscar una receta.");
+                $("#aviso-recetas").text("Type at least 2 letters to search for a recipe.");
                 $("#buscar-receta").attr("aria-invalid", "true");
                 $("#buscar-receta").focus();
             } else {
