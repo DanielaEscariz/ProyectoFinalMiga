@@ -859,7 +859,15 @@ AOS.init({
 
             if (ingrediente) {
 
-                url = api + "filter.php?i=" + encodeURIComponent(ingrediente);
+            url = api + "filter.php?i=" + encodeURIComponent(ingrediente);
+
+            } else if (categoria) {
+
+                url = api + "filter.php?c=" + encodeURIComponent(categoria);
+
+            } else if (cocina) {
+
+                url = api + "filter.php?a=" + encodeURIComponent(cocina);
 
             } else {
 
