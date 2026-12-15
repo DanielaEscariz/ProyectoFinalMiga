@@ -355,14 +355,13 @@ $(document).ready(function () {
     
  function crearTarjetaIngrediente(ingrediente) {
         var nombre = ingrediente.strIngredient;
-        var nombreEs = traducir(nombre);
         var imagen = "https://www.themealdb.com/images/ingredients/" + encodeURIComponent(nombre) + "-small.png";
 
         return '<a class="tarjeta-ingrediente" href="listado.html?ingrediente=' + encodeURIComponent(nombre) + '" data-aos="fade-up">' +
                     '<div class="tarjeta-ingrediente__imagen">' +
-                        '<img src="' + imagen + '" alt="' + nombreEs + '" loading="lazy">' +
+                        '<img src="' + imagen + '" alt="' + nombre + '" loading="lazy">' +
                     '</div>' +
-                    '<p class="tarjeta-ingrediente__nombre">' + nombreEs + '</p>' +
+                    '<p class="tarjeta-ingrediente__nombre">' + nombre + '</p>' +
                 '</a>';
     }    
 
@@ -418,11 +417,7 @@ $(document).ready(function () {
         for (var i = 0; i < todosLosIngredientes.length; i++) {
             var nombre = todosLosIngredientes[i].strIngredient;
 
-            /* Buscamos en el nombre en inglés y en el traducido */
-            var enIngles = nombre.toLowerCase().indexOf(texto) !== -1;
-            var enEspanol = traducir(nombre).toLowerCase().indexOf(texto) !== -1;
-
-            if (enIngles || enEspanol) {
+        if (nombre.toLowerCase().indexOf(texto) !== -1) {
                 resultado.push(todosLosIngredientes[i]);
             }
         }
@@ -454,18 +449,8 @@ $(document).ready(function () {
                     $("#estado-despensa").text("Ahora mismo no hay ingredientes disponibles.");
                     return;
                 }
-                var traducidos = [];
-                var resto = [];
-
-                for (var i = 0; i < datos.meals.length; i++) {
-                    if (traducciones[datos.meals[i].strIngredient]) {
-                        traducidos.push(datos.meals[i]);
-                    } else {
-                        resto.push(datos.meals[i]);
-                    }
-                }
-
-                todosLosIngredientes = traducidos.concat(resto);
+                
+                todosLosIngredientes = datos.meals;
 
                 var busqueda = new URLSearchParams(window.location.search).get("busqueda");
 
@@ -564,9 +549,9 @@ $(document).ready(function () {
                         '<a class="tarjeta-categoria" href="listado.html?categoria=' + encodeURIComponent(nombre) + '"' +
                             ' data-aos="fade-up" data-aos-delay="' + retraso + '">' +
                             '<div class="tarjeta-categoria__imagen">' +
-                                '<img src="' + categorias[i].strCategoryThumb + '" alt="' + traducir(nombre) + '" loading="lazy">' +
+                                '<img src="' + categorias[i].strCategoryThumb + '" alt="' + nombre + '" loading="lazy">' +
                             '</div>' +
-                            '<p class="tarjeta-categoria__nombre">' + traducir(nombre) +
+                            '<p class="tarjeta-categoria__nombre">' + nombre +
                                 '<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>' +
                             '</p>' +
                         '</a>';
@@ -612,10 +597,10 @@ $(document).ready(function () {
 
     
     function crearBotonCocina(cocina) {
-        return '<button type="button" class="cocina" data-cocina="' + cocina + '"' +
+        return '<button type="button" class="cocina" data-cocina="' + cocina + '</span>' +
                     ' aria-controls="panel-cocina" aria-expanded="false">' +
                     '<span class="material-symbols-rounded" aria-hidden="true">explore</span>' +
-                    '<span class="cocina__nombre">' + traducir(cocina) + '</span>' +
+                    '<span class="cocina__nombre">' + cocina + '</span>' +
                     '<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>' +
                 '</button>';
     }
@@ -694,7 +679,7 @@ $(document).ready(function () {
         $(".cocina").removeClass("cocina--activa").attr("aria-expanded", "false");
         boton.addClass("cocina--activa").attr("aria-expanded", "true");
 
-        $("#titulo-cocina").text("Cocina " + traducir(cocina).toLowerCase());
+        $("#titulo-cocina").text(cocina + " cuisine");
         $("#ver-todas").attr("href", "listado.html?cocina=" + encodeURIComponent(cocina)).hide();
 
         $("#recetas-cocina").empty();
@@ -808,8 +793,8 @@ $(document).ready(function () {
                             ' data-aos="fade-up" data-aos-delay="' + (i * 100) + '">' +
                             '<img class="cocinero__foto" src="' + cocinero.picture.large + '" alt="' + nombre + '">' +
                             '<span class="cocinero__datos">' +
-                                '<span class="cocinero__nombre">' + nombre + '</span>' +
-                                '<span class="cocinero__info">' + cocinero.dob.age + ' años | Cocina ' + traducir(cocina).toLowerCase() + '</span>' +
+                            '<span class="cocinero__nombre">' + nombre + '</span>' +
+                            '<span class="cocinero__info">' + cocinero.dob.age + ' years old, ' + cocina + ' cuisine</span>' +
                             '</span>' +
                             '<span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>' +
                         '</button>';
