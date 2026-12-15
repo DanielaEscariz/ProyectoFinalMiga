@@ -276,7 +276,7 @@ $(document).ready(function () {
             tarjetas += crearTarjetaIngrediente(ingredientesFiltrados[i]);
         }
 
-        $("#lista-ingredientes").append(tarjetas);
+        $("#rejilla-ingredientes").append(tarjetas);
         mostrados = hasta;
 
         AOS.refreshHard();
@@ -295,7 +295,7 @@ $(document).ready(function () {
         ingredientesFiltrados = lista;
         mostrados = 0;
 
-        $("#lista-ingredientes").empty();
+        $("#rejilla-ingredientes").empty();
         $("#estado-despensa").text("");
 
         pintarMasIngredientes();
@@ -320,7 +320,7 @@ $(document).ready(function () {
         }
 
         if (resultado.length === 0) {
-            $("#lista-ingredientes").empty();
+            $("#rejilla-ingredientes").empty();
             $("#cargar-mas").hide();
             $("#contador-ingredientes").text("");
             $("#estado-despensa").text("No ingredients match \"" + texto + "\". Try another word, like \"chicken\" or \"rice\".");
@@ -366,7 +366,7 @@ $(document).ready(function () {
     }
 
 
-    if ($("#lista-ingredientes").length > 0) {
+    if ($("#rejilla-ingredientes").length > 0) {
 
         cargarIngredientes();
 
