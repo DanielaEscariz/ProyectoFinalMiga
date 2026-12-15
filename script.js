@@ -849,8 +849,10 @@ AOS.init({
 
     var parametros = new URLSearchParams(window.location.search);
     var busqueda = parametros.get("busqueda");
-    
     var ingrediente = parametros.get("ingrediente");
+    var categoria = parametros.get("categoria");
+    var cocina = parametros.get("cocina");
+    
     console.log(busqueda);
 
             var url;
