@@ -572,6 +572,8 @@
             margin-top: auto;
         }
 
+
+
     /* ============ FOOTER ============ */
         .footer {
             max-width: 1440px;
@@ -861,9 +863,306 @@
 
 /* ============ VICTORIA: INGREDIENTES ============ */
 
+        .despensa {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+        }
 
+        .despensa h1 {
+            font-size: var(--tamano-hero);
+        }
+
+        .despensa .buscador {
+            max-width: 540px;
+        }
+         
+        .cargar-mas {
+            display: flex;
+            justify-content: center;
+            margin-top: var(--espacio-xl);
+        }
+
+        #ingredientes .tarjeta-ingrediente {
+            animation: aparecer 0.6s ease backwards;
+        }
+
+         #ingredientes .tarjeta-ingrediente.aos-animate:hover {
+            transform: translateY(-4px);
+        }
 /* ============ VICTORIA: EXPLORAR ============ */
 
+        #explorar .hero__imagen {
+            position: relative;
+        }
+
+        #explorar .hero__imagen a {
+            display: block;
+            height: 100%;
+        }
+
+        #explorar .hero__imagen img {
+            transition: transform 0.5s ease;
+        }
+
+        #explorar .hero__imagen a:hover img {
+            transform: scale(1.05);
+        }
+
+        .receta-destacada {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            padding: 12px 16px;
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: var(--radio-m);
+            font-size: 14px;
+        }
+
+        .receta-destacada strong {
+            display: block;
+            font-size: 16px;
+            color: var(--color-texto);
+        }
+
+    .grid-categorias {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: var(--separacion-grid);
+        }
+
+        .tarjeta-categoria {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0;
+            padding: 12px;
+            background-color: var(--color-blanco);
+            border-radius: var(--radio-l);
+            transition: transform var(--transicion),
+                        box-shadow var(--transicion);
+        }
+
+        .tarjeta-categoria:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        .tarjeta-categoria__imagen {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            padding: 12px;
+            border-radius: var(--radio-m);
+            background-color: var(--color-neutro);
+        }
+
+        .tarjeta-categoria__imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .tarjeta-categoria__nombre {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--color-texto);
+        }
+
+        .tarjeta-categoria__nombre .material-symbols-rounded {
+            color: var(--color-principal);
+            transition: transform var(--transicion);
+        }
+
+        .tarjeta-categoria:hover .material-symbols-rounded {
+            transform: translateX(4px);
+        }  
+        
+        .tarjeta-categoria.aos-animate:hover {
+            transform: translateY(-4px);
+        }
+
+        
+        /* Cocinas del mundo */
+
+        .grid-cocinas {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--espacio-m);
+        }
+
+        .cocina {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            min-height: 56px;
+            padding: 12px 16px;
+            background-color: var(--color-blanco);
+            border: 2px solid transparent;
+            border-radius: var(--radio-m);
+            font-weight: 600;
+            transition: border-color var(--transicion),
+                        background-color var(--transicion);
+        }
+
+        .cocina:hover {
+            border-color: var(--color-explorar);
+        }
+
+        .cocina .material-symbols-rounded {
+            color: var(--color-principal);
+        }
+
+        .cocina__nombre {
+            flex: 1;
+            text-align: center;
+        }
+
+        .cocina--activa {
+            background-color: var(--color-explorar);
+            border-color: var(--color-explorar);
+        } 
+
+            
+        .panel-cocina {
+            display: none;
+            margin-top: var(--espacio-l);
+            padding: var(--espacio-l);
+            background-color: var(--color-blanco);
+            border-radius: var(--radio-l);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .panel-cocina__cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--espacio-m);
+        }
+
+        .panel-cocina__cerrar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radio-circular);
+            background-color: var(--color-fondo);
+            transition: background-color var(--transicion);
+        }
+
+        .panel-cocina__cerrar:hover {
+            background-color: var(--color-explorar);
+        }
+
+        .grid-mini-recetas {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: var(--espacio-m);
+        }
+
+        .mini-receta img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: var(--radio-m);
+            background-color: var(--color-neutro);
+            transition: transform var(--transicion);
+        }
+
+        .mini-receta:hover img {
+            transform: scale(1.03);
+        }
+
+        .mini-receta__nombre {
+            margin-top: var(--espacio-s);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-texto);
+        }
+
+        .panel-cocina__pie {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: var(--espacio-l);
+        }
+
+            /* Cocineros destacados */
+        .grid-cocineros {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--separacion-grid);
+        }
+
+        .cocinero {
+            display: flex;
+            align-items: center;
+            gap: var(--espacio-m);
+            width: 100%;
+            padding: var(--espacio-m);
+            background-color: var(--color-blanco);
+            border: 2px solid transparent;
+            border-radius: var(--radio-l);
+            text-align: left;
+            transition: border-color var(--transicion),
+                        background-color var(--transicion);
+        }
+
+        .cocinero:hover {
+            border-color: var(--color-explorar);
+        }
+
+        /* El cocinero elegido se queda marcado */
+        .cocinero--activo {
+            background-color: var(--color-explorar);
+            border-color: var(--color-explorar);
+        }
+
+        .cocinero__foto {
+            width: 80px;
+            height: 80px;
+            flex-shrink: 0;
+            border-radius: var(--radio-circular);
+            object-fit: cover;
+            background-color: var(--color-neutro);
+        }
+
+        /* Nombre e información, uno debajo del otro */
+        .cocinero__datos {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cocinero__nombre {
+            font-size: var(--tamano-h3);
+            font-weight: 600;
+        }
+
+        .cocinero__info {
+            color: var(--color-secundario);
+        }
+
+        .cocinero .material-symbols-rounded {
+            color: var(--color-principal);
+        }
+
+       .grid-recetas-cocinero {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--separacion-grid);
+        }
+
+        #recetas-cocinero .mini-receta img {
+            aspect-ratio: 4 / 3;
+        } 
 
 /* ============ DANI: LISTADO ============ */
 
@@ -1034,6 +1333,16 @@
         padding-bottom: 48px;
     }
 
+    /* INGREDIENTES Y EXPLORAR */
+
+        .grid-categorias {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .grid-mini-recetas {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
 
     /* INICIO: DANI */
         .cabecera {
@@ -1163,7 +1472,38 @@
         padding-bottom: 32px;
     }
 
+/* INGREDIENTES Y EXPLORAR */
 
+        .grid-categorias,
+
+        .grid-cocinas,
+
+        .grid-mini-recetas {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid-cocineros,
+        .grid-recetas-cocinero {
+            grid-template-columns: 1fr;
+        }
+
+        .cocinero__foto {
+            width: 64px;
+            height: 64px;
+        }
+
+        .cocina {
+            gap: 8px;
+            padding: 12px;
+        }
+
+        .panel-cocina {
+            padding: var(--espacio-m);
+        }
+
+        .cargar-mas .boton {
+            width: 100%;
+        }
 
     /* INICIO: DANI */
         .footer__menu {
