@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>miga. | Detalle de receta</title>
+
+    <meta name="description"
+        content="Descubre los ingredientes y la preparación de tu próxima receta favorita.">
+
+    <!-- Tipografía -->
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+
+    <!-- Iconos -->
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- Librería AOS -->
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+    <!-- CSS propio -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body id="detalle">
+
+    <!-- ============ CABECERA ============ -->
+
+    <header class="cabecera">
+
+        <div class="cabecera__barra">
+
+            <a href="index.html" class="logo">miga.</a>
+
+            <button type="button"
+                class="menu-btn"
+                aria-label="Abrir menú"
+                aria-controls="menu"
+                aria-expanded="false">
+
+                <span class="material-symbols-rounded"
+                    aria-hidden="true">menu</span>
+
+            </button>
+
+        </div>
+
+        <nav class="menu"
+            id="menu"
+            aria-label="Navegación principal">
+
+            <a href="index.html"
+                class="menu__enlace">
+
+                <span class="material-symbols-rounded"
+                    aria-hidden="true">home</span>
+
+                Inicio
+
+            </a>
+
+            <a href="ingredientes.html"
+                class="menu__enlace">
+
+                <span class="material-symbols-rounded"
+                    aria-hidden="true">nutrition</span>
+
+                Ingredientes
+
+            </a>
+
+            <a href="explorar.html"
+                class="menu__enlace">
+
+                <span class="material-symbols-rounded"
+                    aria-hidden="true">explore</span>
+
+                Explorar
+
+            </a>
+
+            <a href="detalle.html?aleatorio=true"
+                class="menu__enlace">
+
+                <span class="material-symbols-rounded"
+                    aria-hidden="true">shuffle</span>
+
+                Sorpréndeme
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ============ CONTENIDO PRINCIPAL ============ -->
+
+    <main class="contenedor">
+
+        <!-- Botón volver -->
+
+        <a href="index.html"
+            class="enlace-volver"
+            id="volver-detalle">
+
+            <span class="material-symbols-rounded"
+                aria-hidden="true">arrow_back</span>
+
+            Volver
+
+        </a>
+
+
+        <!-- Estado de carga -->
+
+        <div class="cargando"
+            id="cargando-detalle"
+            role="status">
+
+            <span class="spinner"
+                aria-hidden="true"></span>
+
+            <p>Cargando receta...</p>
+
+        </div>
+
+
+        <!-- Contenido de la receta -->
+
+        <div id="contenido-detalle" hidden>
+
+
+            <!-- Presentación de la receta -->
+
+            <section class="hero-detalle">
+
+                <div class="hero-detalle__imagen"
+                    id="imagen-receta"
+                    data-aos="fade">
+                </div>
+
+                <div class="hero-detalle__contenido" data-aos="fade-up">
+
+                    <p class="etiqueta"
+                        id="categoria-receta"></p>
+
+                    <h1 id="nombre-receta"></h1>
+
+                    <a href="#ingredientes-receta"
+                        class="boton boton--ingredientes">
+
+                        Ir a los ingredientes
+
+                        <span class="material-symbols-rounded"
+                            aria-hidden="true">arrow_downward</span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- Ingredientes y preparación -->
+
+            <div class="grid-detalle">
+
+                <!-- Ingredientes -->
+
+                <section class="detalle-ingredientes" id="ingredientes-receta" data-aos="fade-up">
+
+                    <h2>Ingredientes</h2>
+
+                    <p>Marca los ingredientes que tengas.</p>
+
+                    <ul id="lista-ingredientes"></ul>
+
+                </section>
+
+
+            <!-- Preparación -->
+                <section class="detalle-preparacion" data-aos="fade-up" data-aos-delay="150">
+
+                    <h2>Preparación</h2>
+
+                    <div id="instrucciones-receta"></div>
+
+                    <!-- Vídeo de la receta -->
+
+                    <div class="video-receta" id="video-receta" hidden>
+
+                        <h3>¿Prefieres verlo en vídeo?</h3>
+
+                        <p>Sigue la preparación paso a paso.</p>
+
+                        <a class="boton boton--ingredientes"
+                            id="enlace-video"
+                            target="_blank"
+                            rel="noopener">
+
+                            <span class="material-symbols-rounded"
+                                aria-hidden="true">play_circle</span>
+
+                            Ver vídeo de la receta
+
+                            <span class="material-symbols-rounded"
+                                aria-hidden="true">open_in_new</span>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- Estado de error -->
+
+        <div class="estado-listado"
+            id="error-detalle"
+            hidden>
+
+            <span class="material-symbols-rounded estado-listado__icono"
+                aria-hidden="true">wifi_off</span>
+
+            <h2>Algo no ha ido bien.</h2>
+
+            <p role="status">
+                No hemos podido cargar la receta.
+                Inténtalo de nuevo.
+            </p>
+
+            <button type="button"
+                class="boton boton--explorar"
+                id="reintentar-detalle">
+
+                <span class="material-symbols-rounded"
+                    aria-hidden="true">refresh</span>
+
+                Volver a intentar
+
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- ============ FOOTER ============ -->
+
+    <footer class="footer">
+
+        <div class="footer__contenido">
+
+            <div class="footer__marca">
+
+                <a href="index.html" class="logo">miga.</a>
+
+                <p>Todo empieza con un ingrediente.</p>
+
+            </div>
+
+            <nav class="footer__menu"
+                aria-label="Navegación del pie de página">
+
+                <a href="index.html">Inicio</a>
+
+                <a href="ingredientes.html">Ingredientes</a>
+
+                <a href="explorar.html">Explorar</a>
+
+            </nav>
+
+        </div>
+
+        <div class="footer__creditos">
+
+            <p>
+                Proyecto Final UDIT 2026 · APi
+                <a href="https://www.themealdb.com/"
+                    target="_blank"
+                    rel="noopener">TheMealDB</a>
+            </p>
+
+            <p>Victoria Eng · Daniela Escariz</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ============ LIBRERÍAS JS ============ -->
+
+    <!-- jQuery -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- AOS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- SimpleParallax -->
+
+    <script src="https://cdn.jsdelivr.net/npm/simple-parallax-js@7.0.0/dist/vanilla/simpleParallaxVanilla.umd.js"></script>
+
+    <!-- JavaScript propio -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
