@@ -8,10 +8,10 @@
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
-    <title>miga. | Detalle de receta</title>
+    <title>miga. | Recipe details</title>
 
     <meta name="description"
-        content="Descubre los ingredientes y la preparación de tu próxima receta favorita.">
+        content="Discover the ingredients and instructions for your next favourite recipe.">
 
     <!-- Tipografía -->
 
@@ -39,6 +39,11 @@
 
     <link rel="stylesheet" href="style.css">
 
+    <!-- Icono de la pestaña -->
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+
 </head>
 
 <body id="detalle">
@@ -53,7 +58,7 @@
 
             <button type="button"
                 class="menu-btn"
-                aria-label="Abrir menú"
+                aria-label="Open menu"
                 aria-controls="menu"
                 aria-expanded="false">
 
@@ -66,7 +71,7 @@
 
         <nav class="menu"
             id="menu"
-            aria-label="Navegación principal">
+            aria-label="Main navigation">
 
             <a href="index.html"
                 class="menu__enlace">
@@ -74,7 +79,7 @@
                 <span class="material-symbols-rounded"
                     aria-hidden="true">home</span>
 
-                Inicio
+                Home
 
             </a>
 
@@ -84,7 +89,7 @@
                 <span class="material-symbols-rounded"
                     aria-hidden="true">nutrition</span>
 
-                Ingredientes
+                Ingredients
 
             </a>
 
@@ -94,7 +99,7 @@
                 <span class="material-symbols-rounded"
                     aria-hidden="true">explore</span>
 
-                Explorar
+                Explore
 
             </a>
 
@@ -104,7 +109,7 @@
                 <span class="material-symbols-rounded"
                     aria-hidden="true">shuffle</span>
 
-                Sorpréndeme
+                Surprise Me
 
             </a>
 
@@ -126,7 +131,7 @@
             <span class="material-symbols-rounded"
                 aria-hidden="true">arrow_back</span>
 
-            Volver
+            Back
 
         </a>
 
@@ -140,7 +145,7 @@
             <span class="spinner"
                 aria-hidden="true"></span>
 
-            <p>Cargando receta...</p>
+            <p>Loading recipe...</p>
 
         </div>
 
@@ -148,7 +153,6 @@
         <!-- Contenido de la receta -->
 
         <div id="contenido-detalle" hidden>
-
 
             <!-- Presentación de la receta -->
 
@@ -159,7 +163,8 @@
                     data-aos="fade">
                 </div>
 
-                <div class="hero-detalle__contenido" data-aos="fade-up">
+                <div class="hero-detalle__contenido"
+                    data-aos="fade-up">
 
                     <p class="etiqueta"
                         id="categoria-receta"></p>
@@ -169,7 +174,7 @@
                     <a href="#ingredientes-receta"
                         class="boton boton--ingredientes">
 
-                        Ir a los ingredientes
+                        Jump to ingredients
 
                         <span class="material-symbols-rounded"
                             aria-hidden="true">arrow_downward</span>
@@ -187,31 +192,37 @@
 
                 <!-- Ingredientes -->
 
-                <section class="detalle-ingredientes" id="ingredientes-receta" data-aos="fade-up">
+                <section class="detalle-ingredientes"
+                    id="ingredientes-receta"
+                    data-aos="fade-up">
 
-                    <h2>Ingredientes</h2>
+                    <h2>Ingredients</h2>
 
-                    <p>Marca los ingredientes que tengas.</p>
+                    <p>Tick the ingredients you already have.</p>
 
                     <ul id="lista-ingredientes"></ul>
 
                 </section>
 
 
-            <!-- Preparación -->
-                <section class="detalle-preparacion" data-aos="fade-up" data-aos-delay="150">
+                <!-- Preparación -->
 
-                    <h2>Preparación</h2>
+                <section class="detalle-preparacion"
+                    data-aos="fade-up"
+                    data-aos-delay="150">
+
+                    <h2>Preparation</h2>
 
                     <div id="instrucciones-receta"></div>
 
                     <!-- Vídeo de la receta -->
 
-                    <div class="video-receta" id="video-receta" hidden>
+                    <div class="video-receta"
+                        id="video-receta" hidden>
 
-                        <h3>¿Prefieres verlo en vídeo?</h3>
+                        <h3>Prefer to watch a video?</h3>
 
-                        <p>Sigue la preparación paso a paso.</p>
+                        <p>Follow the recipe step by step.</p>
 
                         <a class="boton boton--ingredientes"
                             id="enlace-video"
@@ -221,7 +232,7 @@
                             <span class="material-symbols-rounded"
                                 aria-hidden="true">play_circle</span>
 
-                            Ver vídeo de la receta
+                            Watch recipe video
 
                             <span class="material-symbols-rounded"
                                 aria-hidden="true">open_in_new</span>
@@ -246,11 +257,11 @@
             <span class="material-symbols-rounded estado-listado__icono"
                 aria-hidden="true">wifi_off</span>
 
-            <h2>Algo no ha ido bien.</h2>
+            <h2>Something went wrong.</h2>
 
             <p role="status">
-                No hemos podido cargar la receta.
-                Inténtalo de nuevo.
+                We couldn't load the recipe.
+                Please try again.
             </p>
 
             <button type="button"
@@ -260,7 +271,7 @@
                 <span class="material-symbols-rounded"
                     aria-hidden="true">refresh</span>
 
-                Volver a intentar
+                Try again
 
             </button>
 
@@ -279,18 +290,18 @@
 
                 <a href="index.html" class="logo">miga.</a>
 
-                <p>Todo empieza con un ingrediente.</p>
+                <p>Everything starts with an ingredient.</p>
 
             </div>
 
             <nav class="footer__menu"
-                aria-label="Navegación del pie de página">
+                aria-label="Footer navigation">
 
-                <a href="index.html">Inicio</a>
+                <a href="index.html">Home</a>
 
-                <a href="ingredientes.html">Ingredientes</a>
+                <a href="ingredientes.html">Ingredients</a>
 
-                <a href="explorar.html">Explorar</a>
+                <a href="explorar.html">Explore</a>
 
             </nav>
 
@@ -299,13 +310,13 @@
         <div class="footer__creditos">
 
             <p>
-                Proyecto Final UDIT 2026 · APi
+                Final Project UDIT 2026 | API
                 <a href="https://www.themealdb.com/"
                     target="_blank"
                     rel="noopener">TheMealDB</a>
             </p>
 
-            <p>Victoria Eng · Daniela Escariz</p>
+            <p>Victoria Eng | Daniela Escariz</p>
 
         </div>
 
