@@ -256,7 +256,30 @@ AOS.init({
 });
 
 
+    /* ============ BOTONES VOLVER Y REINTENTAR: DANI ============ */
 
+    // Volver a la página anterior
+
+    $("#volver, #volver-sin-resultados, #volver-detalle").on("click", function (evento) {
+
+        if (document.referrer.indexOf(window.location.origin + "/") === 0) {
+
+            evento.preventDefault();
+
+            window.history.back();
+
+        }
+
+    });
+
+
+    // Volver a intentar cargar la página
+
+    $("#reintentar-recetas, #reintentar-detalle").on("click", function () {
+
+        window.location.reload();
+
+    });
 
 
 /* ============ LISTADO DE RECETAS: DANI ============ */
