@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>miga. | Explore</title>
+    <meta name="description" content="Explore recipes by category, world cuisine and featured chefs.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+
+    <!-- Google Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- Librería AOS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icono de la pestaña -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+</head>
+
+<body id="explorar">
+
+    <!--  CABECERA (copiada de index.html) -->
+
+    <header class="cabecera">
+
+        <div class="cabecera__barra">
+
+            <a href="index.html" class="logo">miga.</a>
+
+            <!-- Menú hamburguesa para tablet y móvil -->
+
+            <button type="button" class="menu-btn"
+                    aria-label="Open menu"
+                    aria-controls="menu"
+                    aria-expanded="false">
+
+                <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+
+            </button>
+
+        </div>
+
+        <nav class="menu" id="menu" aria-label="Main navigation">
+
+            <a href="index.html" class="menu__enlace">
+                <span class="material-symbols-rounded" aria-hidden="true">home</span>
+                Home
+            </a>
+
+            <a href="ingredientes.html" class="menu__enlace">
+                <span class="material-symbols-rounded" aria-hidden="true">nutrition</span>
+                Ingredients
+            </a>
+
+            <a href="explorar.html" class="menu__enlace activo" aria-current="page">
+                <span class="material-symbols-rounded" aria-hidden="true">explore</span>
+                Explore
+            </a>
+
+            <a href="detalle.html?aleatorio=true" class="menu__enlace">
+                <span class="material-symbols-rounded" aria-hidden="true">shuffle</span>
+                Surprise Me
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main class="contenedor">
+
+        <section class="hero">
+
+            <div class="hero__contenido">
+
+             <p class="etiqueta">DISCOVER SOMETHING NEW</p>
+
+                <h1>A world full of flavours.</h1>
+
+             <p class="hero__texto">Find your next favorite recipe, your way.</p>
+
+                <!-- Buscador de recetas - lleva al listado de Dani -->
+
+                <form class="buscador" id="form-recetas"
+                action="listado.html" method="get" role="search">
+
+                 <span class="material-symbols-rounded"
+                    aria-hidden="true">search</span>
+
+                 <input type="search" id="buscar-receta" name="busqueda" placeholder="Search for a recipe" aria-label="Search recipes" aria-describedby="aviso-recetas">
+
+                 <button type="submit" class="buscador__boton" aria-label="Search">
+
+                       <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+
+                    </button>
+
+                </form>
+
+                <p class="aviso-buscador" id="aviso-recetas" role="status"></p>
+
+            </div>
+
+            <div class="hero__imagen" id="receta-destacada"></div>
+
+        </section>
+
+
+        <section class="seccion" id="seccion-cocineros">
+
+            <div class="seccion__cabecera" data-aos="fade-up">
+
+                <div class="seccion__texto">
+
+                    <h2>Featured chefs</h2>
+
+                    <p>Meet chefs from around the world and their favorite recipes.</p>
+
+                </div>
+
+            </div>
+
+            <div class="cargando" id="cargando-cocineros" role="status">
+
+                <span class="spinner" aria-hidden="true"></span>
+                <p>Finding chefs...</p>
+
+            </div>
+
+            <p class="estado" id="estado-cocineros" role="status"></p>
+
+            <div class="grid-cocineros" id="lista-cocineros"></div>
+
+             <div class="panel-cocina" id="panel-cocinero">
+
+                <div class="panel-cocina__cabecera">
+
+                    <h3 id="titulo-cocinero">Recipes</h3>
+
+                    <button type="button" class="panel-cocina__cerrar" id="cerrar-cocinero" aria-label="Close">
+
+                        <span class="material-symbols-rounded" aria-hidden="true">close</span>
+
+                    </button>
+
+                </div>
+
+                <div class="cargando" id="cargando-recetas-cocinero" role="status">
+
+                    <span class="spinner" aria-hidden="true"></span>
+                    <p>Preparing their recipes...</p>
+
+                </div>
+
+                <p class="estado" id="estado-recetas-cocinero" role="status"></p>
+
+                <div class="grid-recetas-cocinero" id="recetas-cocinero"></div>
+
+            </div>
+
+            </section>
+
+        <section class="seccion" id="seccion-categorias">
+
+            <div class="seccion__cabecera" data-aos="fade-up">
+
+                <div class="seccion__texto">
+
+                    <h2>What are you in the mood for?</h2>
+
+                    <p>Explore by category.</p>
+
+                </div>
+
+            </div>
+
+            <div class="cargando" id="cargando-categorias" role="status">
+
+                <span class="spinner" aria-hidden="true"></span>
+                <p>Loading categories...</p>
+
+            </div>
+
+            <p class="estado" id="estado-categorias" role="status"></p>
+
+            <div class="grid-categorias" id="lista-categorias"></div>
+
+        </section>
+
+                <section class="seccion" id="seccion-cocinas">
+
+            <div class="seccion__cabecera" data-aos="fade-up">
+
+                <div class="seccion__texto">
+
+                    <h2>Travel without leaving your kitchen</h2>
+
+                    <p>Discover recipes from cuisines around the world.</p>
+
+                </div>
+
+            </div>
+
+            <div class="cargando" id="cargando-cocinas" role="status">
+
+                <span class="spinner" aria-hidden="true"></span>
+                <p>Loading cuisines...</p>
+
+            </div>
+
+            <p class="estado" id="estado-cocinas" role="status"></p>
+
+            <div class="grid-cocinas" id="lista-cocinas"></div>
+
+            <div class="cargar-mas">
+    
+                <button type="button" class="boton boton--explorar" id="mas-cocinas">
+    
+                       See more cuisines
+    
+                    <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+    
+                </button>
+    
+            </div>
+
+            <div class="panel-cocina" id="panel-cocina">
+
+                <div class="panel-cocina__cabecera">
+
+                    <h3 id="titulo-cocina">Recipes</h3>
+
+                    <button type="button" class="panel-cocina__cerrar" id="cerrar-panel" aria-label="Close">
+
+                        <span class="material-symbols-rounded" aria-hidden="true">close</span>
+
+                    </button>
+
+                </div>
+
+                <div class="cargando" id="cargando-panel" role="status">
+
+                    <span class="spinner" aria-hidden="true"></span>
+                    <p>Preparing recipes...</p>
+
+                </div>
+
+                <p class="estado" id="estado-recetas" role="status"></p>
+
+                <div class="grid-mini-recetas" id="recetas-cocina"></div>
+
+                <div class="panel-cocina__pie">
+
+                    <a href="listado.html" class="boton boton--explorar" id="ver-todas">
+
+                        <span id="texto-ver-todas">See all recipes</span>
+
+                        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER (copiado de index.html)  -->
+
+    <footer class="footer">
+
+        <div class="footer__contenido">
+
+            <div class="footer__marca">
+
+                <a href="index.html" class="logo">miga.</a>
+
+                <p>Everything starts with an ingredient.</p>
+
+            </div>
+
+            <nav class="footer__menu" aria-label="Footer navigation">
+
+                <a href="index.html">Home</a>
+
+                <a href="ingredientes.html">Ingredients</a>
+
+                <a href="explorar.html">Explore</a>
+
+            </nav>
+
+        </div>
+
+        <div class="footer__creditos">
+
+            <p>
+                Final Project UDIT 2026 | API
+                <a href="https://www.themealdb.com/" target="_blank" rel="noopener">TheMealDB</a>
+            </p>
+
+            <p>Victoria Eng | Daniela Escariz</p>
+
+        </div>
+
+    </footer>
+
+
+    <!--  LIBRERÍAS  -->
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- AOS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- SimpleParallax -->
+    <script src="https://cdn.jsdelivr.net/npm/simple-parallax-js@7.0.0/dist/vanilla/simpleParallaxVanilla.umd.js"></script>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>miga. | Ingredients</title>
+    <meta name="description" content="Pick an ingredient you have at home and discover the recipes you can cook with it.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+
+    <!-- Google Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- Librería AOS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icono de la pestaña -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+</head>
+
+<body id="ingredientes">
+
+    <!--  CABECERA (copiada de index.html) -->
+
+    <header class="cabecera">
+
+        <div class="cabecera__barra">
+
+            <a href="index.html" class="logo">miga.</a>
+
+            <!-- Menú hamburguesa para tablet y móvil -->
+
+            <button type="button" class="menu-btn"
+                    aria-label="Open menu"
+                    aria-controls="menu"
+                    aria-expanded="false">
+
+                <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+
+            </button>
+
+        </div>
+
+        <nav class="menu" id="menu" aria-label="Main navigation">
+
+            <a href="index.html" class="menu__enlace">
+                <span class="material-symbols-rounded" aria-hidden="true">home</span>
+                Home
+            </a>
+
+            <a href="ingredientes.html" class="menu__enlace activo" aria-current="page">
+                <span class="material-symbols-rounded" aria-hidden="true">nutrition</span>
+                Ingredients
+            </a>
+
+            <a href="explorar.html" class="menu__enlace">
+                <span class="material-symbols-rounded" aria-hidden="true">explore</span>
+                Explore
+            </a>
+
+            <a href="detalle.html?aleatorio=true" class="menu__enlace">
+                <span class="material-symbols-rounded" aria-hidden="true">shuffle</span>
+                Surprise Me
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- VICTORIA: CONTENIDO PRINCIPAL -->
+
+    <main class="contenedor">
+ 
+        <!--  PRESENTACIÓN Y BUSCADOR  -->
+
+    <section class="despensa">
+
+     <p class="etiqueta" data-aos="fade-up">YOUR PANTRY, YOUR POSSIBILITIES</p>
+
+     <h1 data-aos="fade-up" data-aos-delay="100">What do you have at home?</h1>
+
+     <p data-aos="fade-up" data-aos-delay="200">Pick an ingredient and discover what you can cook with it.</p>
+
+     <!-- Filtra la lista mientras se escribe -->
+
+      <form class="buscador" id="form-ingredientes" role="search" data-aos="fade-up" data-aos-delay="300">
+
+          <span class="material-symbols-rounded" aria-hidden="true">search</span>
+
+         <input type="search"
+             id="filtro-ingredientes"
+             name="busqueda"
+             placeholder="Search for an ingredient"
+             aria-label="Search ingredients"
+             autocomplete="off">
+
+     </form>
+    </section>
+
+    <!-- All ingredients -->
+
+<section class="seccion">
+
+    <div class="seccion__cabecera" data-aos="fade-up">
+
+        <div class="seccion__texto">
+
+            <h2>All ingredients</h2>
+
+            <p id="contador-ingredientes" role="status"></p>
+
+        </div>
+
+    </div>
+
+    <div class="cargando" id="cargando-despensa" role="status">
+
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Opening the pantry...</p>
+
+    </div>
+
+    <!-- Mensajes de error o sin resultados -->
+
+    <p class="estado" id="estado-despensa" role="status"></p>
+
+    <!-- Ingredientes de la API con JavaScript -->
+
+    <div class="grid-ingredientes" id="rejilla-ingredientes"></div>
+
+    <div class="cargar-mas">
+
+        <button type="button" class="boton boton--ingredientes" id="cargar-mas">
+
+            Load more ingredients
+
+            <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+
+        </button>
+
+    </div>
+
+</section>
+
+    </main>
+
+
+    <!-- FOOTER (copiado de index.html)  -->
+
+    <footer class="footer">
+
+        <div class="footer__contenido">
+
+            <div class="footer__marca">
+
+                <a href="index.html" class="logo">miga.</a>
+
+                <p>Everything starts with an ingredient.</p>
+
+            </div>
+
+            <nav class="footer__menu" aria-label="Footer navigation">
+
+                <a href="index.html">Home</a>
+
+                <a href="ingredientes.html">Ingredients</a>
+
+                <a href="explorar.html">Explore</a>
+
+            </nav>
+
+        </div>
+
+        <div class="footer__creditos">
+
+            <p>
+                Final Project UDIT 2026 | API
+                <a href="https://www.themealdb.com/" target="_blank" rel="noopener">TheMealDB</a>
+            </p>
+
+            <p>Victoria Eng | Daniela Escariz</p>
+
+        </div>
+
+    </footer>
+
+
+    <!--  LIBRERÍAS  -->
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- AOS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- SimpleParallax -->
+    <script src="https://cdn.jsdelivr.net/npm/simple-parallax-js@7.0.0/dist/vanilla/simpleParallaxVanilla.umd.js"></script>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
