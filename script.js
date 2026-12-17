@@ -15,8 +15,7 @@ $(document).ready(function () {
 
             iconoMenu.text("close");
             botonMenu.attr("aria-expanded", "true");
-            botonMenu.attr("aria-label", "Cerrar menú");
-
+            botonMenu.attr("aria-label", "Close menu");
         } else {
 
             cerrarMenu();
@@ -32,7 +31,7 @@ $(document).ready(function () {
         iconoMenu.text("menu");
 
         botonMenu.attr("aria-expanded", "false");
-        botonMenu.attr("aria-label", "Abrir menú");
+        botonMenu.attr("aria-label", "Open menu");
 
     }
 
@@ -97,7 +96,7 @@ $(document).ready(function () {
 
             evento.preventDefault();
 
-            avisoBuscador.text("Escribe algo para empezar.");
+           avisoBuscador.text("Type something to get started.");
 
             campoBusqueda.attr("aria-invalid", "true");
             campoBusqueda.focus();
@@ -131,22 +130,14 @@ $(document).ready(function () {
 
     /* ============ INGREDIENTES DE INICIO ============ */
 
-    var traducciones = {
-        "Tomatoes": "Tomate",
-        "Avocado": "Aguacate",
-        "Lemon": "Limón",
-        "Carrots": "Zanahoria",
-        "Broccoli": "Brócoli",
-        "Aubergine": "Berenjena",
-        "Garlic": "Ajo"
-    };
-
     if ($("#ingredientes-populares").length > 0) {
 
         fetch(api + "list.php?i=list")
 
             .then(function (respuesta) {
+
                 return respuesta.json();
+
             })
 
             .then(function (datos) {
@@ -170,26 +161,32 @@ $(document).ready(function () {
                         tarjetas +=
                             '<a class="tarjeta-ingrediente" href="listado.html?ingrediente=' + nombre + '">' +
                                 '<div class="tarjeta-ingrediente__imagen">' +
-                                    '<img src="' + imagen + '" alt="' + traducciones[nombre] + '">' +
+                                    '<img src="' + imagen + '" alt="' + nombre + '">' +
                                 '</div>' +
-                                '<p class="tarjeta-ingrediente__nombre">' + traducciones[nombre] + '</p>' +
+                                '<p class="tarjeta-ingrediente__nombre">' + nombre + '</p>' +
                             '</a>';
+
                     }
 
                 }
 
                 $("#ingredientes-populares").html(tarjetas);
                 $("#cargando-ingredientes").hide();
-         
 
                 if (tarjetas === "") {
-                    $("#estado-ingredientes").text("No se han encontrado ingredientes.");
+
+                    $("#estado-ingredientes").text("No ingredients found.");
+
                 }
+
             })
 
             .catch(function () {
+
                 $("#cargando-ingredientes").hide();
-                $("#estado-ingredientes").text("No se han podido cargar los ingredientes.");
+
+                $("#estado-ingredientes").text("We couldn't load the ingredients.");
+
             });
 
     }
@@ -841,7 +838,30 @@ AOS.init({
 });
 
 
+    /* ============ BOTONES VOLVER Y REINTENTAR: DANI ============ */
 
+    // Volver a la página anterior
+
+    $("#volver, #volver-sin-resultados, #volver-detalle").on("click", function (evento) {
+
+        if (document.referrer.indexOf(window.location.origin + "/") === 0) {
+
+            evento.preventDefault();
+
+            window.history.back();
+
+        }
+
+    });
+
+
+    // Volver a intentar cargar la página
+
+    $("#reintentar-recetas, #reintentar-detalle").on("click", function () {
+
+        window.location.reload();
+
+    });
 
 
 /* ============ LISTADO DE RECETAS: DANI ============ */
@@ -888,7 +908,7 @@ AOS.init({
                 var recetas = datos.meals;
                     if (!recetas) {
                         $("#cargando-recetas").hide();
-                        $("#contador-recetas").text("0 recetas encontradas");
+                        $("#contador-recetas").text("0 recipes found");
                         $("#sin-resultados").removeAttr("hidden");
                         return;
                     }   
@@ -908,14 +928,14 @@ AOS.init({
                                 recetas[i].strMeal +
                             '</h3>' +
 
-                            '<span class="tarjeta-receta__enlace">Ver receta</span>' +
+                            '<span class="tarjeta-receta__enlace">View recipe</span>' +
 
                         '</a>';
 
                 }
 
                 $("#listado-recetas").html(tarjetas);
-                    $("#contador-recetas").text(recetas.length + " recetas encontradas");
+                    $("#contador-recetas").text(recetas.length + " recipes found");
 
                 $("#cargando-recetas").hide();
 
